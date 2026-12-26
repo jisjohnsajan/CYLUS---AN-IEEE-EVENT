@@ -282,3 +282,17 @@
   .participant-ticket .ticket-header { grid-template-columns: 1fr auto; padding: 1rem; }
   .participant-ticket .ticket-header > strong { grid-row: span 2; }
 }
+
+.purchase-notice {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-left: 4px solid #c90019;
+  background: #fff;
+  color: #16171b;
+  font: 400 .95rem/1.55 Inter, sans-serif;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.purchase-notice p { margin: 0; }
+.purchase-notice p + p { margin-top: .75rem; }
+.purchase-notice a { color: #143b86; text-decoration: underline; text-underline-offset: 3px; }
