@@ -5,7 +5,7 @@ const info = {
   venue: 'IEEE SB',
   speakers: 'The programme includes a technical talk on January 23, a panel discussion on January 24 and financial literacy and MD sessions on January 25.',
   workshops: 'Planned categories include technical training, cybersecurity, web development and Figma design.',
-  registration: 'Registration is closed. CYLUS pass prices in INR, eligibility, inclusions and any additional charges have not been announced. No payment is being accepted here.',
+  registration: 'Registration is closed. You can review ticket prices now, but payments are not yet open.',
   email: 'ieeesb@vjec.ac.in',
   address: 'IEEE Student Branch VJEC<br>Vimal Jyothi Engineering College<br>Chemperi, Kannur, Kerala, India',
   about: 'IEEE Student Branch VJEC brings students together for workshops, technical talks, software and hardware project competitions, a panel discussion, games and a proposed Paithalmala trek. The main event venue is not yet confirmed.',
