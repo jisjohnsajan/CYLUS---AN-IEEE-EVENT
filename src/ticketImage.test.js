@@ -50,7 +50,7 @@ test('complete ticket PNG includes branded participant details and unchanged hig
   assert.equal(qrCall.payload, ticket.ticketPayload);
   assert.equal(qrCall.options.width, 480);
   assert.equal(qrCall.options.errorCorrectionLevel, 'H');
-  assert.ok(documentRef.texts.includes("VYORA '26"));
+  assert.ok(documentRef.texts.includes("CYLUS 2026"));
   assert.ok(documentRef.texts.includes(ticket.participant.fullName));
   assert.ok(documentRef.texts.includes(ticket.participant.registrationId));
   assert.equal(documentRef.texts.includes(ticket.ticketPayload), false);
@@ -64,7 +64,7 @@ test('mobile-compatible download uses a complete PNG and participant-facing file
     render: async () => new Blob(['png'], { type: 'image/png' }),
     urlApi: { createObjectURL: () => 'blob:ticket', revokeObjectURL: (url) => { revoked = url; } },
   });
-  assert.equal(filename, 'VYORA26-VYR26-ABCDEFGHIJKLMNOPQRST-Ticket.png');
+  assert.equal(filename, 'CYLUS26-VYR26-ABCDEFGHIJKLMNOPQRST-Ticket.png');
   assert.equal(documentRef.anchors[0].clickCalled, true);
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(revoked, 'blob:ticket');

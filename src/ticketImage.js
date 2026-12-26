@@ -41,16 +41,16 @@ export async function renderFullTicketPng(ticket, {
 
   context.fillStyle = '#fffdf5';
   context.fillRect(0, 0, WIDTH, HEIGHT);
-  context.fillStyle = '#0a3942';
+  context.fillStyle = '#111216';
   context.fillRect(0, 0, WIDTH, 170);
-  context.fillStyle = '#46d7df';
+  context.fillStyle = '#ff5260';
   context.font = '700 48px Bungee, sans-serif';
-  context.fillText("VYORA '26", 70, 78);
+  context.fillText("CYLUS 2026", 70, 78);
   context.fillStyle = '#fffdf5';
   context.font = '700 30px "IBM Plex Mono", monospace';
   context.fillText('ENTRY TICKET', 1020, 78);
   context.font = '600 20px "IBM Plex Mono", monospace';
-  context.fillText('09–10 OCTOBER 2026 · VJEC CHEMPERI', 70, 130);
+  context.fillText('IEEE SB VJEC', 70, 130);
 
   label(context, 'PARTICIPANT', 70, 235);
   value(context, ticket.participant.fullName, 70, 285, 690, 42);
@@ -74,9 +74,9 @@ export async function renderFullTicketPng(ticket, {
   context.lineWidth = 3;
   context.strokeRect(840, 220, 490, 490);
   context.drawImage(qrCanvas, 845, 225, 480, 480);
-  context.fillStyle = '#f1ead7';
+  context.fillStyle = '#f3efeb';
   context.fillRect(0, 800, WIDTH, 100);
-  context.fillStyle = '#93401e';
+  context.fillStyle = '#b20017';
   context.font = '700 23px "IBM Plex Mono", monospace';
   context.textAlign = 'center';
   context.fillText('SHOW THIS QR AT THE EVENT ENTRANCE', WIDTH / 2, 842);
@@ -103,7 +103,7 @@ export async function downloadFullTicket(ticket, {
   try {
     const anchor = documentRef.createElement('a');
     anchor.href = url;
-    anchor.download = `VYORA26-${ticket.participant.registrationId}-Ticket.png`;
+    anchor.download = `CYLUS26-${ticket.participant.registrationId}-Ticket.png`;
     anchor.rel = 'noopener';
     documentRef.body?.appendChild(anchor);
     anchor.click();
