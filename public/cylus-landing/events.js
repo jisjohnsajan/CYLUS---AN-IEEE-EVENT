@@ -4,6 +4,7 @@ const info = {
   date: '23–25 Jan',
   venue: 'IEEE SB',
   speakers: 'The programme includes a technical talk on January 23, a panel discussion on January 24 and financial literacy and MD sessions on January 25.',
+  hackathon: 'Hackathon prize pool: &#8377;10,000.',
   workshops: 'Planned categories include technical training, cybersecurity, web development and Figma design.',
   registration: 'Registration is closed. You can review ticket prices now, but payments are not yet open.',
   email: 'ieeesb@vjec.ac.in',
