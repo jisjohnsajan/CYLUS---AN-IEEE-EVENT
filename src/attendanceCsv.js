@@ -28,7 +28,7 @@ export function attendanceFilename(summary, date = new Date()) {
   const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const label = summary.type === 'WORKSHOP' ? 'workshop' : checkpoints.find((item) => item.type === summary.type)?.label || summary.type;
   const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-  return `vyora-${[label, summary.workshopId, summary.accommodationGroup].filter(Boolean).map(slug).join('-')}-${day}.csv`;
+  return `cylus-${[label, summary.workshopId, summary.accommodationGroup].filter(Boolean).map(slug).join('-')}-${day}.csv`;
 }
 
 export function downloadAttendanceCsv(summary, { documentRef = globalThis.document, urlApi = globalThis.URL, date = new Date() } = {}) {

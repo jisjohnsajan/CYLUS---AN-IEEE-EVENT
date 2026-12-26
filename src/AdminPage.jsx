@@ -39,7 +39,7 @@ function Login({ auth, notice }) {
   return (
     <main className="admin-login-shell">
       <section className="admin-login-card" aria-labelledby="admin-login-title">
-        <p className="admin-kicker">VYORA '26 // STAFF CONSOLE</p>
+        <p className="admin-kicker">CYLUS 2026 // STAFF CONSOLE</p>
         <h1 id="admin-login-title">Organizer sign in</h1>
         <p>Authorized administrators and coordinators only. There is no public staff signup.</p>
         {notice && <div className="admin-notice">{notice}</div>}
@@ -49,7 +49,7 @@ function Login({ auth, notice }) {
           <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
           <button type="submit" disabled={busy}>{busy ? 'AUTHENTICATING…' : 'SIGN IN'}</button>
         </form>
-        <a href="/">← Return to VYORA</a>
+        <a href="/">← Return to CYLUS</a>
       </section>
     </main>
   );
@@ -379,7 +379,7 @@ export default function AdminPage() {
     try {
       const blob = await downloadRegistrationsCsv(auth, registrationSearch, registrationFilters, csvColumns);
       const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'vyora-26-registrations.csv'; anchor.click();
+      const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'cylus-26-registrations.csv'; anchor.click();
       URL.revokeObjectURL(url);
     } catch (error) { setMessage(`Export failed: ${error.message}`); }
     finally { setExporting(false); }
@@ -412,13 +412,13 @@ export default function AdminPage() {
   if (state === 'configuration-error') return <main className="admin-center-state"><h1>Admin configuration required</h1><p>{message}</p></main>;
   if (state === 'authenticating' || user === undefined) return <main className="admin-center-state"><div className="admin-spinner" /><p>Authenticating staff session…</p></main>;
   if (!user || state === 'signed-out') return <Login auth={auth} notice={message} />;
-  if (state === 'unauthorized') return <main className="admin-center-state"><h1>Access not authorized</h1><p>Your Firebase account is valid, but it is not an active VYORA admin or coordinator.</p><button onClick={() => logoutAdmin(auth)}>Sign out</button></main>;
+  if (state === 'unauthorized') return <main className="admin-center-state"><h1>Access not authorized</h1><p>Your Firebase account is valid, but it is not an active CYLUS admin or coordinator.</p><button onClick={() => logoutAdmin(auth)}>Sign out</button></main>;
   if (state === 'loading') return <main className="admin-center-state"><div className="admin-spinner" /><p>Loading protected event data…</p></main>;
   if (state === 'error') return <main className="admin-center-state"><h1>Dashboard unavailable</h1><p>{message}</p><div><button onClick={refresh}>Retry</button> <button onClick={() => logoutAdmin(auth)}>Sign out</button></div></main>;
   if (!canAccessAdminView(profile.role, view)) return <main className="admin-center-state"><h1>Access not authorized</h1><p>Administrator access is required.</p><button onClick={() => selectView('overview')}>Back to dashboard</button></main>;
 
   return <div className="admin-app">
-    <header className="admin-header"><div><p className="admin-kicker">VYORA '26 // OPERATIONS</p><h1>Staff Dashboard</h1></div><div className="admin-identity"><span>{profile.name}<small>{profile.role} · {profile.email}</small></span><button className="secondary-button" onClick={refresh}>Refresh</button><button onClick={() => logoutAdmin(auth)}>Logout</button></div></header>
+    <header className="admin-header"><div><p className="admin-kicker">CYLUS 2026 // OPERATIONS</p><h1>Staff Dashboard</h1></div><div className="admin-identity"><span>{profile.name}<small>{profile.role} · {profile.email}</small></span><button className="secondary-button" onClick={refresh}>Refresh</button><button onClick={() => logoutAdmin(auth)}>Logout</button></div></header>
     <nav className="admin-tabs" aria-label="Admin sections">{[['overview', 'Overview'], ['registrations', 'Registrations'], ['workshops', 'Workshops'], ['accommodation', 'Accommodation'], ['checkin', 'Attendance'], ...(profile.role === 'ADMIN' ? [['ticket-email-resender', 'Ticket Email Resender'], ['tickets', 'Tickets'], ['edit-ticket', 'Edit Ticket'], ['transfer-ticket', 'Transfer Ticket'], ['manual-ticket', 'Manual Ticket'], ['reconciliation', 'Reconcile Payment']] : [])].map(([id, label]) => <button key={id} className={view === id ? 'active' : ''} aria-current={view === id ? 'page' : undefined} onClick={() => selectView(id)}>{label}</button>)}</nav>
     {message && <div className="admin-page-message" role="alert">{message}<button aria-label="Dismiss message" onClick={() => setMessage('')}>×</button></div>}
     <main className="admin-content">

@@ -48,9 +48,9 @@ test('export readiness rejects incomplete or optimistic summaries and supports a
 
 test('filename includes current checkpoint, workshop/group and local calendar date with safe characters', () => {
   const date = new Date(2026, 9, 10, 7, 45);
-  assert.equal(attendanceFilename(summary(), date), 'vyora-event-check-in-2026-10-10.csv');
-  assert.equal(attendanceFilename(summary({ type: 'WORKSHOP', workshopId: 'github-ai' }), date), 'vyora-workshop-github-ai-2026-10-10.csv');
-  assert.equal(attendanceFilename(summary({ type: 'DAY2_CHECK_OUT', accommodationGroup: 'STAY' }), date), 'vyora-day-2-check-out-stay-2026-10-10.csv');
+  assert.equal(attendanceFilename(summary(), date), 'cylus-event-check-in-2026-10-10.csv');
+  assert.equal(attendanceFilename(summary({ type: 'WORKSHOP', workshopId: 'github-ai' }), date), 'cylus-workshop-github-ai-2026-10-10.csv');
+  assert.equal(attendanceFilename(summary({ type: 'DAY2_CHECK_OUT', accommodationGroup: 'STAY' }), date), 'cylus-day-2-check-out-stay-2026-10-10.csv');
   assert.match(attendanceFilename(summary({ workshopId: '../unsafe / <value>' }), date), /^[a-z0-9-]+\.csv$/);
 });
 
@@ -63,7 +63,7 @@ test('download creates UTF-8 CSV Blob and clicks a local anchor with zero networ
     date: new Date(2026, 9, 10), documentRef: { createElement: (tag) => { assert.equal(tag, 'a'); return anchor; }, body: { appendChild() {} } },
     urlApi: { createObjectURL(value) { blob = value; return 'blob:attendance'; }, revokeObjectURL(value) { revoked = value; } },
   });
-  assert.equal(filename, 'vyora-event-check-in-2026-10-10.csv'); assert.equal(anchor.href, 'blob:attendance');
+  assert.equal(filename, 'cylus-event-check-in-2026-10-10.csv'); assert.equal(anchor.href, 'blob:attendance');
   assert.equal(clicked, 1); assert.equal(removed, 1); assert.equal(revoked, 'blob:attendance');
   assert.equal(blob.type, 'text/csv;charset=utf-8');
   assert.deepEqual([...new Uint8Array(await blob.arrayBuffer()).slice(0, 3)], [0xef, 0xbb, 0xbf]);

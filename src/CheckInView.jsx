@@ -104,7 +104,7 @@ export default function CheckInView({ auth }) {
     scanNext(); setWorkshopId(''); setAccommodationGroup('ALL'); setCheckpoint(next);
   };
 
-  if (!checkpoint) return <section className="admin-panel attendance-page"><p className="admin-kicker">VYORA '26 // OPERATIONS</p><h2>ATTENDANCE</h2>
+  if (!checkpoint) return <section className="admin-panel attendance-page"><p className="admin-kicker">CYLUS 2026 // OPERATIONS</p><h2>ATTENDANCE</h2>
     {[1, 2].map((day) => <div className="attendance-day" key={day}><h3>DAY {day}</h3><div className="attendance-choices">{checkpoints.filter((item) => item.day === day).map((item) =>
       <button type="button" key={item.type} onClick={() => chooseCheckpoint(item)}>{item.label.toUpperCase()} <span aria-hidden="true">→</span></button>)}</div></div>)}
   </section>;

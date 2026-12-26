@@ -54,7 +54,7 @@ export default function ManualTicketView({ auth, onChanged, onOpenRegistration, 
     <div className="manual-actions"><button type="button" onClick={() => onOpenRegistration(result.registrationId)}>VIEW REGISTRATION DETAILS</button><button type="button" className="secondary-button" onClick={onOpenTickets}>VIEW TICKETS</button></div>
   </section>;
 
-  return <section className="admin-panel manual-ticket-panel"><div className="panel-heading"><div><h2>Manual Ticket</h2><span>ADMIN only · Record an outside payment and issue the normal VYORA ticket</span></div></div>
+  return <section className="admin-panel manual-ticket-panel"><div className="panel-heading"><div><h2>Manual Ticket</h2><span>ADMIN only · Record an outside payment and issue the normal CYLUS ticket</span></div></div>
     {error && <div className="admin-error" role="alert">{error}</div>}
     {phase === 'review' ? <div><h3>Review before create</h3><dl className="manual-review">
       {[
