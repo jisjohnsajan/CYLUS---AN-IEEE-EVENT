@@ -9,15 +9,27 @@ function accessToken() {
   const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   const fromLink = fragment.get('ticket');
   if (fromLink) {
-    sessionStorage.setItem(SESSION_KEY, fromLink);
     window.history.replaceState(window.history.state, '', '/ticket');
+    try { sessionStorage.setItem(SESSION_KEY, fromLink); } catch { /* Use the link in memory. */ }
     return fromLink;
   }
-  return sessionStorage.getItem(SESSION_KEY);
+  try { return sessionStorage.getItem(SESSION_KEY); } catch { return null; }
 }
 
 export default function TicketPage() {
-  const [token] = useState(accessToken);
+  const [session, setSession] = useState(() => ({ token: accessToken(), revision: 0 }));
+  useEffect(() => {
+    function update() {
+      const token = accessToken();
+      setSession(previous => ({ token, revision: previous.revision + 1 }));
+    }
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
+  return <TicketView key={session.revision} token={session.token} />;
+}
+
+function TicketView({ token }) {
   const [ticket, setTicket] = useState(null);
   const [state, setState] = useState('loading');
   const [message, setMessage] = useState('');
@@ -41,5 +53,5 @@ export default function TicketPage() {
 
   useEffect(() => { load(); }, [load]);
 
-  return <main className="registration-page ticket-view-page" id="main-content"><div className="registration-container ticket-view-container"><div className="ticket-view-heading"><span>// SECURE TICKET VIEW</span><h1>YOUR CYLUS 2026 TICKET</h1><p>This link can only display this ticket. It cannot change your registration or payment.</p></div>{state === 'loading' && <ParticipantTicket loading />}{state === 'error' && <ParticipantTicket error={message} onRetry={load} />}{state === 'ready' && <ParticipantTicket ticket={ticket} />}</div></main>;
+  return <main className="registration-page ticket-view-page" id="main-content"><div className="registration-container ticket-view-container"><div className="ticket-view-heading"><span>// SECURE TICKET VIEW</span><h1>YOUR CYLUS 2027 TICKET</h1><p>Keep this link private. You’ll need the QR code at check-in.</p></div>{state === 'loading' && <ParticipantTicket loading />}{state === 'error' && <ParticipantTicket error={message} onRetry={load} />}{state === 'ready' && <ParticipantTicket ticket={ticket} />}</div></main>;
 }
