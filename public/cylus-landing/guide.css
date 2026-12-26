@@ -168,3 +168,15 @@ details[open] summary::after { content:'âˆ’' }
 .policy-links { display:flex; flex-wrap:wrap; gap:14px 24px; margin-top:48px; font:500 12px/1.5 var(--mono) }
 .policy-links a { text-decoration:underline; text-underline-offset:4px }
 .policy-links + .endline { margin-top:24px }
+.landing .date p { font-size: 3.5rem }
+.landing .date::after { display: none }
+.landing .venue p { font-size: 3.8rem }
+.guide .days button { padding: 14px clamp(10px, 2vw, 24px); white-space: nowrap }
+.guide .days { flex-wrap: wrap }
+.guide .stub p { font: 500 16px/1.55 var(--sans); text-transform: none }
+.guide .policy-links a { padding-block: 7px }
+.guide #contact .endline { flex-wrap: wrap; gap: 14px }
+@media (max-width: 520px) {
+  .landing .date p { font-size: 4.4rem }
+  .landing .venue p { font-size: 4.5rem }
+}

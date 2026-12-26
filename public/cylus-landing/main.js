@@ -79,15 +79,14 @@ const all = selector => [...document.querySelectorAll(selector)];
 const number = i => '0'+(i+1);
 const link = i => '#station-'+stations[i].id;
 for (const node of all('[data-info]')) node.innerHTML=info[node.dataset.info];
-for (const key of ['date','venue']) {
-  $('.'+key+' > span').textContent=info[key]==='TBA'?'To be announced':'';
-}
+$('.date > span').textContent='2027';
+$('.venue > span').textContent='VJEC';
 $('.coordinates span:last-child').innerHTML=info.coordinates.replace(' / ','<br>');
 for (const a of all('[href^="mailto:"]')) a.href=a.href.replace('mailto:','mailto:'+info.email);
 $('#contact a').prepend(info.email);
 
 info.days.forEach((day,i)=>{
-  $('#day'+(i+1)).innerHTML=day.map(item=>`<li><small>${info.time}</small>${typeof item==='number'?
+  $('#day'+(i+1)).innerHTML=day.map((item,index)=>`<li><small>${String(index+1).padStart(2,"0")} /</small>${typeof item==='number'?
     `<a href="${link(item)}">${stations[item].name} ↗</a>`:item}</li>`).join('');
 });
 $('.activities').innerHTML=[0,3,6,3].map((i,j)=>{
@@ -212,7 +211,7 @@ function eventRow(s,i) {
 
 function eventInfo(s,i) {
   const [destination,caption]=related[i];
-  const extra=[info.speakers,info.workshops,info.hackathon,info.logistics,info.hunt,'','',info.prom][i];
+  const extra=[info.speakers,info.workshops,'',info.logistics,'','','',''][i];
   return `<div class="event-info" id="${s.id}-info">
     <div class="info-title"><span>${number(i)} / ${s.theme}</span><strong>${s.name}</strong></div>
     <div class="info-description">

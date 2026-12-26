@@ -1,26 +1,23 @@
 // Organiser copy and proposed programme. Station indices are zero-based.
 const PAITHALMALA_PHOTO = ''; // Optional duotone replacement
 const info = {
-  date: 'TBA', // TBA — confirm with organisers
-  venue: 'TBA', // TBA — confirm with organisers
-  member: 'TBA', // TBA — confirm with organisers
-  guest: 'TBA', // TBA — confirm with organisers
-  speakers: 'Speaker names, affiliations and session topics TBA.', // TBA — confirm with organisers
-  workshops: 'Three parallel tracks are proposed — Python &amp; data: take a messy dataset from notebook to one chart you can explain. Machine learning: train a small classifier and interrogate its failures. GitHub × AI: pair up to take an issue from first commit to reviewed pull request. Sign-ups follow with registration.', // TBA — confirm with organisers
-  registration: 'Registration hasn’t opened yet. Pass prices, inclusions and the booking link will be published here.', // TBA — confirm with organisers
+  date: '23–25 Jan',
+  venue: 'IEEE SB',
+  speakers: 'The programme includes a technical talk on January 23, a panel discussion on January 24 and financial literacy and MD sessions on January 25.',
+  workshops: 'Planned categories include technical training, cybersecurity, web development and Figma design.',
+  registration: 'Registration is closed. CYLUS pass prices in INR, eligibility, inclusions and any additional charges have not been announced. No payment is being accepted here.',
   email: 'ieeesb@vjec.ac.in',
-  address: 'IEEE Student Branch VJEC<br>Vimal Jyothi Engineering College<br>Chemperi, Kannur, Kerala',
-  about: 'Build with technical talks, workshops and a hackathon. Explore with the Paithalmala trek, treasure hunt and interactive games. Celebrate around the campfire and close the loop with prom night and a DJ set.',
-  coordinates: 'Approx. 12°10′20″ N / 75°34′00″ E',
-  field: 'Paithalmala is a hill station in Kerala’s Kannur district, in the Western Ghats. Elevation approx. 1,372 m (4,500 ft).',
-  logistics: 'Route, distance, transport and meeting point TBA.', // TBA — confirm with organisers
-  pack: 'Start with walking shoes, a refillable water bottle and a light rain jacket. Check the final trail briefing for any additional gear.',
-  time: 'Time TBA', // TBA — confirm with organisers
-  days: [['Arrival & check-in','Welcome from IEEE',0,'Dinner & team introductions',2],
-         [1,'Panel discussion',4,5,3,6,7]], // TBA — confirm with organisers
-  hackathon: 'Judging and prizes TBA', // TBA — confirm with organisers
-  hunt: 'Team sizes TBA', // TBA — confirm with organisers
-  prom: 'Entry details TBA', // TBA — confirm with organisers
+  address: 'IEEE Student Branch VJEC<br>Vimal Jyothi Engineering College<br>Chemperi, Kannur, Kerala, India',
+  about: 'IEEE Student Branch VJEC brings students together for workshops, technical talks, software and hardware project competitions, a panel discussion, games and a proposed Paithalmala trek. The main event venue is not yet confirmed.',
+  coordinates: 'IEEE SB / VJEC',
+  field: 'The proposed January 24 trek takes place at Paithalmala in Kerala’s Kannur district.',
+  logistics: 'Participation is subject to eligibility, weather and safety conditions. Check with the organizers before planning travel.',
+  pack: 'Start with walking shoes and a refillable water bottle. Follow the organizers’ safety briefing and packing instructions.',
+  days: [
+    ['Participant registration', 'Inauguration', 0, 'Candlelight dinner', 'Icebreakers and interactive sessions'],
+    ['Breakfast', 3, 'Lunch', 4, 5, 'Dinner', 7],
+    ['Breakfast', 1, 2, 'Lunch', 'Financial literacy session', 'MD session', 5, 6, 'Dinner and event conclusion']
+  ],
 };
 const acts = ['Act I — Build','Act II — Explore','Act III — Celebrate'];
 // Destination for the related information below each poster.
@@ -33,17 +30,13 @@ const related = [
 const stations = [
   {
     "id": "talks",
-    "name": "TECHNICAL TALKS",
+    "name": "TECHNICAL TALK",
     "theme": "THE SIGNAL",
     "act": 0,
-    "hook": "Hear how engineers decide what to ship.",
-    "description": "Guest sessions on how engineers choose their tools, work through failed attempts, and decide when a project is ready. Bring a question for the speakers.",
-    "chips": [
-      "DAY TBA", // TBA — confirm with organisers
-      "GUEST SESSIONS",
-      "Q&A"
-    ],
-    "title": ["TECHNICAL","TALKS"],
+    "hook": "Meet other students at the opening technical session.",
+    "description": "The first day pairs a technical talk with an inauguration and evening icebreakers.",
+    "chips": ["23 JAN", "TECHNICAL SESSION", "DAY 1"],
+    "title": ["TECHNICAL", "TALK"],
     "icons": "calendar mic chat",
     "cue": "Explore",
     "caption": "Mic / Input — 01"
@@ -53,13 +46,9 @@ const stations = [
     "name": "WORKSHOPS",
     "theme": "THE LAB",
     "act": 0,
-    "hook": "Build it with your own hands.",
-    "description": "Parallel hands-on tracks where you leave with something working, not just notes — proposed: Python &amp; data, machine learning, and GitHub × AI.",
-    "chips": [
-      "HANDS-ON",
-      "BRING A LAPTOP",
-      "TRACKS TBA" // TBA — confirm with organisers
-    ],
+    "hook": "Learn by working on a problem.",
+    "description": "Parallel workshops are planned for the third morning.",
+    "chips": ["HANDS-ON", "25 JAN", "PARALLEL TRACKS"],
     "title": ["WORKSHOPS"],
     "icons": "hand laptop layers",
     "cue": "Explore",
@@ -67,19 +56,15 @@ const stations = [
   },
   {
     "id": "hackathon",
-    "name": "HACKATHON",
-    "theme": "THE NIGHT BUILD",
+    "name": "PROJECT COMPETITIONS",
+    "theme": "THE BUILD",
     "act": 0,
-    "hook": "One problem. One night. One build.",
-    "description": "Teams take a problem statement from first commit to working prototype against the clock. Problem, duration and judging details will be announced with registration.",
-    "chips": [
-      "TEAMS",
-      "DURATION TBA", // TBA — confirm with organisers
-      "PROBLEM TBA" // TBA — confirm with organisers
-    ],
-    "title": ["HACKATHON"],
+    "hook": "From a working idea to a project demonstration.",
+    "description": "Students can present software and hardware projects in the planned competitions on January 25.",
+    "chips": ["DAY 3", "SOFTWARE", "HARDWARE"],
+    "title": ["PROJECTS"],
     "icons": "team clock code",
-    "cue": "Code. Collaborate. Create.",
+    "cue": "Explore",
     "caption": "Build / Break / Ship"
   },
   {
@@ -87,50 +72,38 @@ const stations = [
     "name": "PAITHALMALA TREK",
     "theme": "THE ASCENT",
     "act": 1,
-    "hook": "Trade the workshop table for the hills.",
-    "description": "A guided group trek at Paithalmala, a hill station in Kannur district, in the Western Ghats. Route, distance, transport and meeting point will be confirmed before registration.",
-    "chips": [
-      "GUIDED TREK",
-      "ROUTE TBA", // TBA — confirm with organisers
-      "WHAT TO PACK"
-    ],
-    "title": ["PAITHALMALA","THE TREK"],
+    "hook": "Spend the morning in the hills.",
+    "description": "The second day includes a proposed trek at Paithalmala, subject to weather and safety checks.",
+    "chips": ["24 JAN", "OUTDOORS", "SAFETY BRIEFING"],
+    "title": ["PAITHALMALA", "THE TREK"],
     "icons": "hill route pack",
-    "cue": "Hike. Breathe. Summit.",
+    "cue": "Explore",
     "caption": "Route / Summit"
   },
   {
     "id": "treasure-hunt",
-    "name": "TREASURE HUNT",
-    "theme": "THE MAP",
+    "name": "PANEL DISCUSSION",
+    "theme": "THE EXCHANGE",
     "act": 1,
-    "hook": "Every clue splits the team.\nEvery answer reunites it.",
-    "description": "Split the clues among teammates, compare answers, and race the checkpoints to the finish. Team sizes and the starting point will follow with the final schedule.",
-    "chips": [
-      "TEAMS",
-      "CHECKPOINTS",
-      "START TBA" // TBA — confirm with organisers
-    ],
-    "title": ["TREASURE","HUNT"],
+    "hook": "Hear different perspectives on a shared question.",
+    "description": "The proposed second-day panel follows lunch and precedes interactive games.",
+    "chips": ["24 JAN", "DAY 2", "DISCUSSION"],
+    "title": ["PANEL", "DISCUSSION"],
     "icons": "team pin target",
-    "cue": "Explore / Discover / Solve",
-    "caption": "Clue 01 → ?"
+    "cue": "Explore",
+    "caption": "Panel / 05"
   },
   {
     "id": "games",
     "name": "INTERACTIVE GAMES",
     "theme": "THE ARENA",
     "act": 1,
-    "hook": "Not watching.\nPlaying.",
-    "description": "Team-versus-team games with a live scoreboard, run between the big sessions. Formats and sign-ups will be announced at the venue.",
-    "chips": [
-      "TEAM VS TEAM",
-      "LIVE SCORE",
-      "FORMAT TBA" // TBA — confirm with organisers
-    ],
-    "title": ["INTERACTIVE","GAMES"],
+    "hook": "Meet other participants through play.",
+    "description": "Interactive games are planned for the second and third days.",
+    "chips": ["24 JAN", "25 JAN", "GAMES"],
+    "title": ["INTERACTIVE", "GAMES"],
     "icons": "team levels game",
-    "cue": "Compete / Score / Repeat",
+    "cue": "Explore",
     "caption": "Round 01"
   },
   {
@@ -138,33 +111,25 @@ const stations = [
     "name": "CAMPFIRE",
     "theme": "THE CIRCLE",
     "act": 2,
-    "hook": "The day ends.\nThe stories start.",
-    "description": "After the trek, everyone comes back to the fire — dinner, music and the day retold properly. Evening schedule will follow with the final programme.",
-    "chips": [
-      "EVENING",
-      "MUSIC",
-      "DINNER"
-    ],
+    "hook": "Share stories from the three days.",
+    "description": "A campfire is planned before dinner and the close of CYLUS on January 25, subject to safety conditions.",
+    "chips": ["DAY 3", "EVENING", "25 JAN"],
     "title": ["CAMPFIRE"],
     "icons": "moon music flame",
-    "cue": "Scroll",
+    "cue": "Explore",
     "caption": "Ring / Ember / Story"
   },
   {
     "id": "prom",
-    "name": "PROM NIGHT + DJ",
+    "name": "DJ SESSION",
     "theme": "THE FLOOR",
     "act": 2,
-    "hook": "One last night,\ndressed for it.",
-    "description": "The closing night: prom floor, DJ set and everyone back in one room. Dress code and entry details will follow.",
-    "chips": [
-      "DJ SET",
-      "DANCE FLOOR",
-      "DRESS CODE TBA" // TBA — confirm with organisers
-    ],
-    "title": ["PROM","NIGHT + DJ"],
+    "hook": "An evening of music.",
+    "description": "A DJ session is planned after dinner on January 24.",
+    "chips": ["24 JAN", "DAY 2", "MUSIC"],
+    "title": ["DJ", "SESSION"],
     "icons": "disc levels star",
-    "cue": "Scroll",
+    "cue": "Explore",
     "caption": "Tempo / Light / Floor"
   }
 ];
