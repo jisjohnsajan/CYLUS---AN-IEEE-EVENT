@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { FieldError, TextField, RadioChoice } from './RegistrationControls.jsx';
 import { completionErrors, GENDER_OPTIONS, FOOD_OPTIONS, HEALTH_NOTE_MAX_LENGTH } from '../functions/shared/completion.js';
-import { registrationApi } from './registrationApi.js';
+import { terms } from './InformationPages.jsx';
+import { registrationApi, completionCredential } from './registrationApi.js';
 import './registration.css';
 import './complete-registration.css';
 
@@ -24,13 +25,20 @@ export default function CompleteRegistrationPage() {
   }
   async function submit(event) {
     event.preventDefault();
-    if (submitting.current) return;
+    if (submitting.current || !terms) return;
     const fields = completionErrors(form);
     setErrors(fields);
     if (Object.keys(fields).length) return;
+    const registrationId = form.registrationId.replace(/\s+/g, '');
+    let credential;
+    try { credential = completionCredential(registrationId, window.sessionStorage); } catch { /* Storage unavailable. */ }
+    if (!credential) {
+      setMessage('Open your ticket link in this tab first, or return to your original registration session.');
+      return;
+    }
     submitting.current = true; setBusy(true); setMessage('');
     try {
-      const result = await registrationApi.complete({ ...form, registrationId: form.registrationId.replace(/\s+/g, ''), healthSafetyNote: form.healthSafetyConcern ? form.healthSafetyNote : null });
+      const result = await registrationApi.complete({ ...form, registrationId, healthSafetyNote: form.healthSafetyConcern ? form.healthSafetyNote : null }, credential);
       if (result.success === true) { setSuccess(true); setForm({ registrationId: '', gender: '', foodPreference: '', healthSafetyConcern: null, healthSafetyNote: '', termsAccepted: false }); }
       else if (result.code === 'INVALID_COMPLETION' && result.fields) setErrors(result.fields);
       else setMessage(messages[result.code] || 'Unable to submit details. Please try again.');
@@ -38,9 +46,10 @@ export default function CompleteRegistrationPage() {
     finally { submitting.current = false; setBusy(false); }
   }
   return <main className="registration-page" id="main-content"><div className="registration-container completion-container">
-    <div className="registration-hero"><span className="registration-exe">// VYORA '26</span><h1>COMPLETE<br /><span>YOUR DETAILS.</span></h1></div>
+    <div className="registration-hero"><span className="registration-exe">// CYLUS 2027</span><h1>COMPLETE<br /><span>YOUR DETAILS.</span></h1></div>
+    {!terms && <p role="status">Supplementary registration is closed. You can still read the <a href="/terms-and-conditions">Terms &amp; Conditions</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>}
     {success ? <div className="registration-terminal registration-success" role="status">✓ Details submitted successfully.</div> : <form className="registration-form completion-form" noValidate onSubmit={submit}>
-      <fieldset className="registration-section completion-fields" disabled={busy}>
+      <fieldset className="registration-section completion-fields" disabled={busy || !terms}>
         <TextField field="registrationId" label="REGISTRATION ID" value={form.registrationId} onChange={(e) => update('registrationId', e.target.value)} error={errors.registrationId} autoComplete="off" />
         <RadioChoice field="gender" legend="GENDER" options={GENDER_OPTIONS} value={form.gender} onChange={update} error={errors.gender} />
         <RadioChoice field="foodPreference" legend="FOOD PREFERENCE" options={FOOD_OPTIONS} value={form.foodPreference} onChange={update} error={errors.foodPreference} />
@@ -52,7 +61,7 @@ export default function CompleteRegistrationPage() {
           <label className="registration-payment-note" htmlFor="termsAccepted"><input id="termsAccepted" name="termsAccepted" type="checkbox" required checked={form.termsAccepted} onChange={(e) => update('termsAccepted', e.target.checked)} aria-invalid={!!errors.termsAccepted} aria-describedby={errors.termsAccepted ? 'termsAccepted-error' : undefined} /><span>I have read and accept the <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>.</span></label>
           <FieldError id="termsAccepted-error" error={errors.termsAccepted} />
         </div>
-        <button className="registration-submit" type="submit" disabled={busy}>{busy ? 'SUBMITTING...' : 'SUBMIT'} <span aria-hidden="true">→</span></button>
+        <button className="registration-submit" type="submit" disabled={busy || !terms}>{busy ? 'SUBMITTING...' : 'SUBMIT'} <span aria-hidden="true">→</span></button>
       </fieldset>
       {message && <p className="registration-error" role="alert">{message}</p>}
     </form>}

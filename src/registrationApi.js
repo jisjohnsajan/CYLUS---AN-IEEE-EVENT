@@ -16,13 +16,25 @@ export function createRecoveryToken() {
     .replace(/=+$/, '');
 }
 
-async function apiRequest(path, body, token, raw = false) {
+export function completionCredential(registrationId, storage) {
+  let saved;
+  try { saved = JSON.parse(storage.getItem('vyora26.registration.recovery')); } catch { /* Try ticket access. */ }
+  if (saved?.registrationId === registrationId && saved.token) return { token: saved.token };
+  try {
+    const ticketViewToken = storage.getItem('vyora26.ticket.view');
+    if (ticketViewToken) return { ticketViewToken };
+  } catch { /* Storage may be unavailable. */ }
+  return null;
+}
+
+async function apiRequest(path, body, token, raw = false, ticketViewToken) {
   let response;
   try {
     response = await fetch(path, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...(ticketViewToken ? { 'X-Ticket-View-Token': ticketViewToken } : {}),
         ...(token ? { 'X-Registration-Token': token } : {}),
       },
       body: JSON.stringify(body),
@@ -48,7 +60,8 @@ async function apiRequest(path, body, token, raw = false) {
 }
 
 export const registrationApi = {
-  complete: (values) => apiRequest('/api/complete-registration', values, undefined, true),
+  complete: (values, { token, ticketViewToken } = {}) =>
+    apiRequest('/api/complete-registration', values, token, true, ticketViewToken),
   create: (participant, token) => apiRequest('/api/registrations', participant, token),
   retry: (registrationId, token) => apiRequest('/api/registrations/retry', { registrationId }, token),
   status: (registrationId, token) => apiRequest('/api/registrations/status', { registrationId }, token),

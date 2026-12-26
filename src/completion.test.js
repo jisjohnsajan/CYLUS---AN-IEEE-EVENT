@@ -41,3 +41,26 @@ test('completion page renders required unchecked checkbox immediately before sub
     assert.ok(informationPaths.has('/terms-and-conditions'));
   } finally { await server.close(); }
 });
+
+test('completion uses one ownership header and never puts credentials in form data', async (t) => {
+  const { completionCredential } = await import('./registrationApi.js');
+  const saved = new Map();
+  const storage = { getItem: key => saved.get(key) ?? null };
+  const form = { registrationId: 'TEST', termsAccepted: true };
+  const credential = () => completionCredential(form.registrationId, storage);
+  assert.equal(credential(), null);
+  saved.set('vyora26.registration.recovery', JSON.stringify({ registrationId: 'OTHER', token: 'wrong' }));
+  assert.equal(credential(), null);
+  saved.set('vyora26.ticket.view', 'ticket-access');
+  let expected = { 'X-Ticket-View-Token': 'ticket-access' };
+  t.mock.method(globalThis, 'fetch', async (path, options) => {
+    assert.equal(path, '/api/complete-registration');
+    assert.deepEqual(options.headers, { 'Content-Type': 'application/json', ...expected });
+    assert.deepEqual(JSON.parse(options.body), form);
+    return { ok: true, json: async () => ({ success: true }) };
+  });
+  await registrationApi.complete(form, credential());
+  saved.set('vyora26.registration.recovery', JSON.stringify({ registrationId: 'TEST', token: 'owner' }));
+  expected = { 'X-Registration-Token': 'owner' };
+  await registrationApi.complete(form, credential());
+});
