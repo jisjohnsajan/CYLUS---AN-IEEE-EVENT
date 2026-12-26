@@ -588,7 +588,7 @@
   if(location.protocol==='file:') {
     map.parentElement.querySelector('source').remove();
     const embedded = document.createElement('script');
-    embedded.src='assets/glass.js';
+    embedded.src='/cylus-landing/assets/glass.js';
     embedded.onload=()=>startup.observe(canvas);
     document.head.append(embedded);
   } else {

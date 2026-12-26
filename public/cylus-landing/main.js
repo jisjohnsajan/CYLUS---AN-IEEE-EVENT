@@ -165,7 +165,7 @@ function stationBody(s,i) {
   const next=i<7?`<a class="next" href="${link(i+1)}" aria-label="Next station, ${stations[i+1].name}">→</a>`:'';
   const footer=i<4?`<span>16:9 &nbsp; — &nbsp; Section ${number(i)}</span>`:i<6?'<a href="#home">CYLUS <em>/</em> IEEE</a>':
     i===6?`<a href="${link(i+1)}">08 / ${stations[i+1].name} →</a>`:
-    '<a href="#schedule">See the programme ↓</a><a href="#tickets">Get tickets ↗</a>';
+    '<a href="#schedule">See the programme ↓</a><a href="#tickets">Ticket info ↗</a>';
   return `<div class="pour">
     <div class="station pair-${Math.floor(i/2)+1}">
     <div class="registration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -299,7 +299,7 @@ const queued=new Set();
 function loadArt() {
   if(artScript) return;
   artScript=document.createElement('script');
-  artScript.src='scenes.js';
+  artScript.src='/cylus-landing/scenes.js';
   artScript.onload=()=>{
     queued.forEach(drawPlate);
     queued.clear();
@@ -310,7 +310,7 @@ function loadArt() {
 const nearEvents=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting) return;
   nearEvents.disconnect();
-  for(const img of all('.row-sketch img')) img.src='assets/preview-'+img.dataset.event+'-dark.webp';
+  for(const img of all('.row-sketch img')) img.src='/cylus-landing/assets/preview-'+img.dataset.event+'-dark.webp';
   loadArt();
 },{rootMargin:'500px 0px'});
 nearEvents.observe(events);

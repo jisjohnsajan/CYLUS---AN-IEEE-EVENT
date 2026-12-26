@@ -1,12 +1,15 @@
-export const publicSections = [
-  { id: 'home', label: 'Home' },
-  { id: 'program', label: 'Program' },
-  { id: 'tracks', label: 'Tracks' },
-  { id: 'people', label: 'People' },
-  { id: 'field', label: 'Field' },
-  { id: 'register', label: 'Register' },
-];
+const sections = new Map([
+  ['home', 'home'], ['about', 'about'], ['events', 'events'], ['schedule', 'schedule'],
+  ['speakers', 'speakers'], ['field', 'field'], ['contact', 'contact'], ['tickets', 'tickets'],
+  ['program', 'schedule'], ['tracks', 'station-workshops'], ['people', 'speakers'],
+  ['register', 'tickets'], ['trek', 'field'],
+]);
 
-export const legacySectionRoutes = Object.fromEntries(
-  publicSections.filter(({ id }) => id !== 'home').map(({ id }) => [`/${id}`, id]),
-);
+export function landingUrl({ pathname, search, hash }) {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const section = sections.get(path.slice(1));
+  if (section) return '/' + search + '#' + section;
+  if (path !== '/' && path !== '/index.html' && path !== '/cylus-landing') return null;
+  const alias = sections.get(hash.slice(1));
+  return '/' + search + (alias ? '#' + alias : hash);
+}

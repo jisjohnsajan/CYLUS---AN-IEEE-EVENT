@@ -164,3 +164,7 @@ details[open] summary::after { content:'âˆ’' }
 
   .guide summary { gap:9px }
 }
+
+.policy-links { display:flex; flex-wrap:wrap; gap:14px 24px; margin-top:48px; font:500 12px/1.5 var(--mono) }
+.policy-links a { text-decoration:underline; text-underline-offset:4px }
+.policy-links + .endline { margin-top:24px }
