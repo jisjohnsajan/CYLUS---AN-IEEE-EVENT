@@ -483,10 +483,36 @@ footer i { color: #be0708; font-style: normal }
 /* Blend the dark backing of the corner artwork into the hero. */
 [data-theme=dark] .landing#home { background-color:#101113 }
 .landing .slash { mix-blend-mode:lighten; opacity:1 }
-.poster::before {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:center/contain no-repeat url(assets/hero-lines.svg);
+/* Only draw the ornaments when the poster has vertical clearance. */
+@media (max-aspect-ratio: 7/5) and (min-height: 581px) {
+  .poster::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:center/contain no-repeat url(assets/hero-lines.svg);
+    clip-path:inset(0 0 84%);
+  }
 }
-@media(max-width:760px) {
-  .poster::before { inset-inline:6%; background-size:100% 100% }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 11/10) and (min-width: 651px) {
+  .poster::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:center/contain no-repeat url(assets/hero-lines.svg);
+    clip-path:inset(83% 0 0);
+  }
+}
+@media (min-aspect-ratio: 6/5) {
+  .landing .slash.left { top:10%; width:min(11vw,19svh); height:auto; aspect-ratio:205/232 }
+  .landing .slash.right { bottom:22%; width:min(13vw,21svh); height:auto; aspect-ratio:338/322 }
+}
+@media (min-aspect-ratio: 17/10) {
+  .landing .poster { width:min(100%,180svh); top:50% }
+}
+@media (max-width:1024px) and (orientation:landscape) {
+  .landing .slash.left { top:max(13%,calc(3svh + 56px)) }
+}
+@media (max-height:580px) and (orientation:landscape) {
+  .landing .poster { width:min(100%,158svh); top:51% }
+  .landing .slash { display:none }
+}
+@media (max-aspect-ratio: 4/5), (max-width:650px) and (orientation:portrait) {
+  .landing .slash.left { top:max(16.5%,calc(4% + 56px)) }
+  .landing .slash.right { bottom:29%; width:11rem; height:auto; aspect-ratio:338/322 }
 }
