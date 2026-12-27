@@ -437,6 +437,7 @@
   async function start() {
     if(document.hidden || !visible || motion.matches) return;
     startup.disconnect();
+    map.removeEventListener('load',schedule);
     motion.removeEventListener('change',schedule);
     document.removeEventListener('visibilitychange',schedule);
     const spine = buildSpine();
@@ -483,6 +484,8 @@
     }
     gl.drawBuffers(attachments);
     if (gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) return;
+    // Keep the HTML image visible when the GPU cannot render the atlas.
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return;
     gl.viewport(0,0,1260,546);
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
@@ -500,8 +503,14 @@
     const advance = trackPointer(spine);
     const star = document.querySelector('.spark').parentElement;
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
-    gl.generateMipmap(gl.TEXTURE_2D);
+    // The picture element switches source when crossing the mobile breakpoint.
+    function uploadGlass() {
+      if (!map.complete || !map.naturalWidth || gl.isContextLost()) return;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
+    map.addEventListener('load', uploadGlass);
+    uploadGlass();
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST);
     const time = gl.getUniformLocation(program, 'time'), tilt = gl.getUniformLocation(program, 'tilt');
     let targetX = 0, targetY = 0, x = 0, y = 0, frame, previous = 0;
@@ -588,13 +597,13 @@
   if(location.protocol==='file:') {
     map.parentElement.querySelector('source').remove();
     const embedded = document.createElement('script');
-    embedded.src='assets/glass.js';
+    embedded.src='/cylus-landing/assets/glass.js';
     embedded.onload=()=>startup.observe(canvas);
     document.head.append(embedded);
   } else {
     startup.observe(canvas);
   }
-  map.addEventListener('load',schedule,{once:true});
+  map.addEventListener('load',schedule);
   motion.addEventListener('change',schedule);
   document.addEventListener('visibilitychange',schedule);
 })();

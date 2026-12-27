@@ -1,0 +1,17 @@
+node_modules/
+dist/
+references/
+.DS_Store
+firebase-debug.log
+firebase-debug.*.log
+.env.local
+.env.*.local
+firestore-debug.log
+ui-debug.log
+.secret.local
+functions/.secret.local
+.env
+docs/
+.cache
+.env.*
+!.env.example

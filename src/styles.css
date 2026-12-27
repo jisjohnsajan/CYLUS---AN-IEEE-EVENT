@@ -1,0 +1,77 @@
+@font-face { font-family: Bungee; src: url('./fonts/bungee.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('./fonts/ibm-plex-mono-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('./fonts/ibm-plex-mono-500.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('./fonts/ibm-plex-mono-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('./fonts/ibm-plex-mono-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Cylus; src: url('/cylus-landing/assets/fonts/cylus.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Inter; src: url('/cylus-landing/assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Anton; src: url('/cylus-landing/assets/fonts/anton.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --font-technical: 'IBM Plex Mono', Menlo, monospace;
+  --font-display: Anton, Impact, sans-serif;
+  --cylus-navy: #101113;
+  --cylus-ink: #18191d;
+  --cylus-cream: #f7f2e9;
+  --cylus-paper: #f7f5f1;
+  --cylus-orange: #c50018;
+  --cylus-blue: #143b86;
+  --cylus-green: #66e4ad;
+  background: var(--cylus-navy);
+  color: var(--cylus-cream);
+  font: 500 16px/1.5 Inter, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #ff5260; outline-offset: 4px; }
+.portal { display: flex; min-height: 100svh; flex-direction: column; }
+.site-header, .site-footer, .portal nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(14px, 3vw, 36px); }
+.site-header, .site-footer {
+  padding: 22px clamp(18px, 5vw, 90px);
+  justify-content: space-between;
+  text-transform: uppercase;
+  font: 600 .78rem/1.5 var(--font-technical);
+}
+.site-header { border-bottom: 1px solid #393a3c; }
+.wordmark { font: 32px/1 Cylus, var(--font-display); text-decoration: none; }
+.portal nav a { text-decoration: none; }
+.portal nav a:hover, .notice p a { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer { margin-top: auto; border-top: 1px solid #393a3c; font-size: .7rem; color: #ccc; }
+.notice { width: min(90%, 1050px); margin: auto; padding: clamp(55px, 10vh, 140px) 0; }
+.notice > span, .portal .ticket-view-heading > span { font: 600 .82rem var(--font-technical); color: #ff5260; }
+.notice h1 { font: 400 clamp(2.7rem, 8.7vw, 7.25rem)/1.1 var(--font-display); text-transform: uppercase; margin: .25em 0; overflow-wrap: anywhere; }
+.notice p { max-width: 48ch; font-size: clamp(1rem, 2vw, 1.3rem); color: #cfced2; }
+.guide-link { display: inline-block; margin-top: 18px; padding: 16px 20px; background: #c90019; color: white; text-decoration: none; font-weight: 650; }
+.guide-link:hover { background: #ae0013; }
+.portal .ticket-view-page { background: var(--cylus-navy); }
+.portal .ticket-view-heading p { color: #ccc; }
+.portal .ticket-view-container { min-height: auto; padding-block: 48px; }
+@media (max-width: 600px) {
+  .site-header { font-size: .67rem; }
+  .wordmark { font-size: 24px; }
+  .notice { width: calc(100% - 36px); }
+}
+
+/* Public information and policy pages */
+.site-footer address { margin-top: 10px; font: 400 .9rem/1.6 Inter, sans-serif; text-transform: none; }
+.site-footer nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.site-footer nav a { padding-block: 4px; }
+.policy { width: min(90%, 840px); padding-block: clamp(42px, 7vw, 92px); }
+.policy article > span { color: #ff6972; font: 600 .85rem var(--font-technical); }
+.policy h1 { font-size: clamp(2.5rem, 7vw, 5.4rem); margin-bottom: .5em; text-wrap: balance; }
+.policy h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.25; margin: 1.6em 0 .55em; }
+.policy :is(p, li, address) { font: 400 clamp(1rem, 1.4vw, 1.125rem)/1.7 Inter, sans-serif; color: #dedde0; max-width: 72ch; }
+.policy ul { padding-left: 1.4rem; }
+.policy li + li { margin-top: .55rem; }
+.policy li::marker { color: #ff6972; }
+.policy a, .site-footer address a { text-decoration: underline; text-underline-offset: .2em; }
+.policy a:hover, .site-footer a:hover { color: #ff858d; }
+.policy strong { color: white; }
+.policy .policy-callout { border-left: 4px solid #ff3645; background: #231619; padding: 1rem 1.25rem; }
+.policy .policy-support { border-top: 1px solid #414144; padding-top: 1.25rem; margin-top: 2rem; }
+@media (max-width: 560px) {
+  .site-footer nav { grid-template-columns: 1fr; gap: 4px; }
+  .site-footer nav a { padding-block: 9px; }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "vyora-26",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test src/*.test.js && npm --prefix functions test",
+    "test:emulator": "firebase emulators:exec --only auth,firestore --project demo-cylus \"npm --prefix functions run test:emulator\"",
+    "test:functions-emulator": "firebase emulators:exec --only auth,firestore,functions --project demo-cylus \"npm --prefix functions run bootstrap && npm --prefix functions run bootstrap && node functions/test/functions-smoke.js\"",
+    "emulators": "firebase emulators:start --only auth,firestore,functions,hosting --project demo-cylus",
+    "bootstrap:emulator": "FIRESTORE_EMULATOR_HOST=127.0.0.1:18080 GCLOUD_PROJECT=demo-cylus npm --prefix functions run bootstrap"
+  },
+  "dependencies": {
+    "@zxing/browser": "^0.1.5",
+    "firebase": "^12.19.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "vite": "^7.3.5"
+  }
+}

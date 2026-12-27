@@ -4,19 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101113">
-  <meta name="color-scheme" content="dark">
-  <title>CYLUS — IEEE SB VJEC</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/cylus.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/roboto-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=header-match">
-  <link rel="stylesheet" href="guide.css?v=header-match">
-  <link rel="stylesheet" href="stations.css?v=iedc2">
-  <script src="loop.js" defer></script>
-  <script src="events.js?v=prizes" defer></script>
-  <script src="main.js?v=iedc2" defer></script>
+  <meta name="description" content="CYLUS by IEEE Student Branch VJEC, January 23–25, 2027. Explore three days of technical sessions, workshops, project competitions and outdoor activities.">
+  <title>CYLUS 2027 — IEEE SB VJEC</title>
+  <link rel="icon" href="/cylus-landing/assets/mark.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.jsx"></script>
 </head>
 <body>
+  <noscript>Enable JavaScript to view CYLUS. For help, email ieeesb@vjec.ac.in.</noscript>
+  <div id="root"></div>
+  <template id="landing">
   <a class="skip" href="#about">Skip to event guide</a>
   <main>
   <div class="landing" id="home">
@@ -42,10 +38,10 @@
       </nav>
       <div class="ticket-wrap">
         <span class="system-id">SYS_01&nbsp; // &nbsp;VJEC</span>
-        <button type="button" class="tickets" data-panel="tickets">
-          Get tickets
+        <a class="tickets" href="#tickets">
+          Ticket info
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
-        </button>
+        </a>
       </div>
     </header>
 
@@ -104,13 +100,13 @@
         </g>
       </svg>
 
-      <img class="art" src="assets/burst.svg" alt="">
+      <img class="art" src="/cylus-landing/assets/burst.svg" alt="">
       <h1 id="title">CYLUS</h1>
-      <img class="art" src="assets/cuts.svg" alt="">
+      <img class="art" src="/cylus-landing/assets/cuts.svg" alt="">
       <div class="glass" aria-hidden="true">
         <picture>
-          <source media="(max-width: 520px)" srcset="assets/glass-mobile.webp">
-          <img id="glass-map" src="assets/glass.webp" fetchpriority="high" width="1260" height="546" alt="">
+          <source media="(max-width: 520px)" srcset="/cylus-landing/assets/glass-mobile.webp">
+          <img id="glass-map" src="/cylus-landing/assets/glass.webp" fetchpriority="high" width="1260" height="546" alt="">
         </picture>
         <canvas id="ribbon"></canvas>
       </div>
@@ -159,7 +155,7 @@
           <path d="M13 34C10 27 2.5 18 2.5 11.5a10.5 10.5 0 1 1 21 0C23.5 18 16 27 13 34ZM13 38v13"/>
           <circle cx="13" cy="11.5" r="4.8"/>
         </svg>
-        <h2>Venue</h2>
+        <h2>Organizer</h2>
         <p><b data-info="venue"></b><i>.</i></p>
         <span></span>
       </div>
@@ -173,13 +169,13 @@
       <a class="presenter" href="#home" aria-label="IEEE SB VJEC — Home"><span class="ieee">IEEE</span><span class="divider" aria-hidden="true">|</span><span class="branch">IEEE SB VJEC</span></a>
       <button type="button" class="hamburger" aria-label="Event guide menu" aria-expanded="false" aria-controls="guide-links"><span></span></button>
       <div id="guide-links"><a href="#home">Home</a><a href="#about">about</a><a href="#events">events</a><a href="#schedule">schedule</a><a href="#speakers">speakers</a><a href="#field">Trek</a><a href="#contact">contact</a></div>
-      <a class="passlink" href="#tickets">Get tickets ↗</a>
+      <a class="passlink" href="#tickets">Ticket info ↗</a>
     </div>
     <section id="about" class="sheet">
       <div class="label">01 / About the event</div>
       <div class="split">
         <h2>Inside<br>CYLUS<span>.</span></h2>
-        <div><p class="lead">How much can you fit into two days with a group of engineers?</p>
+        <div><p class="lead">Three days of learning together. January 23–25, 2027.</p>
           <p data-info="about"></p>
           <a href="#events">Explore the eight stations ↓</a>
         </div>
@@ -187,10 +183,10 @@
       <aside class="event-credits">
         <p>Organised by <strong>IEEE SB VJEC</strong> in Collaboration with IEEE IAS SBC VJEC, IEEE PES SBC VJEC and IEEE WIE VJEC.</p>
         <div class="chapter-logos">
-          <img loading="lazy" src="assets/ieee-sb-vjec.svg" alt="IEEE SB VJEC">
-          <img loading="lazy" src="assets/ias.png" alt="IEEE IAS SBC VJEC">
-          <img loading="lazy" src="assets/pes.png" alt="IEEE PES SBC VJEC">
-          <img loading="lazy" src="assets/wie.png" alt="IEEE WIE VJEC">
+          <img loading="lazy" src="/cylus-landing/assets/ieee-sb-vjec.svg" alt="IEEE SB VJEC">
+          <img loading="lazy" src="/cylus-landing/assets/ias.png" alt="IEEE IAS SBC VJEC">
+          <img loading="lazy" src="/cylus-landing/assets/pes.png" alt="IEEE PES SBC VJEC">
+          <img loading="lazy" src="/cylus-landing/assets/wie.png" alt="IEEE WIE VJEC">
         </div>
       </aside>
     </section>
@@ -210,21 +206,22 @@
       <div class="panels" id="station-list"></div>
     </section>
     <section id="schedule" class="sheet">
-      <div class="label">03 / Proposed itinerary — still being confirmed</div>
+      <div class="label">03 / Proposed itinerary / January 2027</div>
       <div class="split">
         <div><h2>Programme<span>.</span></h2>
-          <p>Choose a day to see the plan. Dates and session times are still being confirmed.</p>
-          <div class="days" role="group" aria-label="Program day"><button aria-pressed="true" aria-controls="day1">Day 01</button><button aria-pressed="false" aria-controls="day2">Day 02</button></div>
+          <p>Select a date to explore the proposed programme. Activities may change. Check your pass details for eligibility and inclusions.</p>
+          <div class="days" role="group" aria-label="Program day"><button aria-pressed="true" aria-controls="day1">23 Jan</button><button aria-pressed="false" aria-controls="day2">24 Jan</button><button aria-pressed="false" aria-controls="day3">25 Jan</button></div>
         </div>
         <div aria-live="polite">
           <ol id="day1"></ol>
           <ol id="day2" hidden></ol>
+          <ol id="day3" hidden></ol>
         </div>
       </div>
     </section>
     <section id="speakers" class="sheet split">
       <div><div class="label">04 / Guest sessions</div><h2>Speakers<span>.</span></h2></div>
-      <div><p class="lead">Who’s joining us?</p><p data-info="speakers"></p>
+      <div><p class="lead">Technical talks and panel discussions</p><p data-info="speakers"></p>
       <a href="mailto:?subject=CYLUS%20speaker%20proposal">Propose a talk ↗</a></div>
     </section>
     <section id="field" class="sheet">
@@ -235,15 +232,33 @@
       <svg id="ridge" viewBox="0 0 1200 300" aria-hidden="true"></svg>
     </section>
     <section id="tickets" class="sheet split">
-      <div><div class="label">06 / Registration</div><h2>Tickets<span>.</span></h2>
-      <p data-info="registration"></p></div>
-      <div class="stub"><div>CYLUS <small>IEEE &nbsp; / &nbsp; Admission</small></div>
-      <div>IEEE member <b data-info="member"></b></div><div>Non-member <b data-info="guest"></b></div>
-      <a href="mailto:?subject=CYLUS%20ticket%20enquiry">Ask about tickets ↗</a></div>
+      <div><div class="label">06 / Registration &amp; pricing</div><h2>Tickets<span>.</span></h2>
+      <p data-info="registration"></p>
+      <p>To use the IEEE member rate, provide valid IEEE membership details. If you’re not a member, choose the non-member ticket.</p>
+      <p>Contact the organizers to confirm which activities, meals and travel arrangements your ticket includes.</p></div>
+      <div class="stub"><div>CYLUS <small>INR / Per participant</small></div>
+      <dl class="ticket-prices">
+        <div><dt>IEEE member</dt><dd>₹1,699</dd></div>
+        <div><dt>Non-IEEE member</dt><dd>₹1,999</dd></div>
+      </dl>
+      <p>GST and payment gateway charges are extra for both tickets.</p>
+      <dl class="ticket-prices">
+        <div><dt>Accommodation <small>3 nights total</small></dt><dd>₹750</dd></div>
+      </dl>
+      <p>Accommodation is charged separately per participant for the full three-night stay.</p>
+      <!-- The existing availability switch supplies the link and label only when open. -->
+      <a class="registration-link"></a>
+      <p class="registration-status" role="status">Registration hasn’t opened yet</p></div>
     </section>
     <section id="contact" class="sheet"><div class="label">07 / Contact</div>
       <div class="split"><h2>Get in touch<span>.</span></h2><div><a href="mailto:"> ↗</a><p data-info="address"></p></div></div>
-      <div class="endline"><span>© IEEE SB VJEC</span><a href="#home">Back to top ↑</a></div>
+      <div class="policy-links" role="navigation" aria-label="Organizer and policies">
+        <a href="/about-us">About us</a><a href="/contact-us">Contact</a>
+        <a href="/#tickets">Registration &amp; pricing</a>
+        <a href="/terms-and-conditions">Terms &amp; conditions</a><a href="/privacy-policy">Privacy</a>
+        <a href="/cancellation-and-refund">Cancellations &amp; refunds</a><a href="/shipping-and-delivery">Delivery</a>
+      </div>
+      <div class="endline"><span>© 2027 CYLUS · IEEE SB VJEC</span><a href="#home">Back to top ↑</a></div>
     </section>
   </div>
   </main>
@@ -257,5 +272,6 @@
       </filter>
     </defs>
   </svg>
+  </template>
 </body>
 </html>

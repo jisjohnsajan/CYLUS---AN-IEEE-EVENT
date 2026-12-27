@@ -164,3 +164,35 @@ details[open] summary::after { content:'âˆ’' }
 
   .guide summary { gap:9px }
 }
+
+.policy-links { display:flex; flex-wrap:wrap; gap:14px 24px; margin-top:48px; font:500 12px/1.5 var(--mono) }
+.policy-links a { text-decoration:underline; text-underline-offset:4px }
+.policy-links + .endline { margin-top:24px }
+.landing .date p { font-size: 3.5rem }
+.landing .date::after { display: none }
+.landing .venue p { font-size: 3.8rem }
+.guide .days button { padding: 14px clamp(10px, 2vw, 24px); white-space: nowrap }
+.guide .days { flex-wrap: wrap }
+.guide .stub p { font: 500 16px/1.55 var(--sans); text-transform: none }
+.guide .policy-links a { padding-block: 7px }
+.guide #contact .endline { flex-wrap: wrap; gap: 14px }
+@media (max-width: 520px) {
+  .landing .date p { font-size: 4.4rem }
+  .landing .venue p { font-size: 4.5rem }
+}
+.stub .ticket-prices { margin: 0 }
+.stub .ticket-prices > div { font: 650 clamp(15px,1.25vw,20px)/1.35 var(--sans); padding: 16px 0; gap: 12px; border-bottom: 1px dashed #68686b; text-transform: none }
+.stub .ticket-prices dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums }
+.stub .ticket-prices small { display: block; margin-top: 4px; font: 500 12px/1.4 var(--mono) }
+.guide .stub .ticket-prices + p { margin: 14px 0 0; font-size: 15px }
+#tickets .registration-link:not([href]),
+#tickets .registration-link[href] + .registration-status { display: none }
+#tickets .registration-status {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  margin: 20px 0 0; padding: 15px 6px; text-align: center;
+  background: #301d21; color: #fff1ed; border-block: 1px solid #74333c;
+  font: 500 clamp(11px, 3.25vw, 14px)/1.5 var(--mono); text-transform: uppercase;
+}
+#tickets .registration-status::before {
+  content: ""; flex: 0 0 9px; height: 9px; border-radius: 50%; background: #ff5965;
+}

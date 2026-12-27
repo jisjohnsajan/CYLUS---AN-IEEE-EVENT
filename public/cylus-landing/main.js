@@ -79,15 +79,14 @@ const all = selector => [...document.querySelectorAll(selector)];
 const number = i => '0'+(i+1);
 const link = i => '#station-'+stations[i].id;
 for (const node of all('[data-info]')) node.innerHTML=info[node.dataset.info];
-for (const key of ['date','venue']) {
-  $('.'+key+' > span').textContent=info[key]==='TBA'?'To be announced':'';
-}
+$('.date > span').textContent='2027';
+$('.venue > span').textContent='VJEC';
 $('.coordinates span:last-child').innerHTML=info.coordinates.replace(' / ','<br>');
 for (const a of all('[href^="mailto:"]')) a.href=a.href.replace('mailto:','mailto:'+info.email);
 $('#contact a').prepend(info.email);
 
 info.days.forEach((day,i)=>{
-  $('#day'+(i+1)).innerHTML=day.map(item=>`<li><small>${info.time}</small>${typeof item==='number'?
+  $('#day'+(i+1)).innerHTML=day.map((item,index)=>`<li><small>${String(index+1).padStart(2,"0")} /</small>${typeof item==='number'?
     `<a href="${link(item)}">${stations[item].name} ↗</a>`:item}</li>`).join('');
 });
 $('.activities').innerHTML=[0,3,6,3].map((i,j)=>{
@@ -165,7 +164,7 @@ function stationBody(s,i) {
   const next=i<7?`<a class="next" href="${link(i+1)}" aria-label="Next station, ${stations[i+1].name}">→</a>`:'';
   const footer=i<4?`<span>16:9 &nbsp; — &nbsp; Section ${number(i)}</span>`:i<6?'<a href="#home">CYLUS <em>/</em> IEEE</a>':
     i===6?`<a href="${link(i+1)}">08 / ${stations[i+1].name} →</a>`:
-    '<a href="#schedule">See the programme ↓</a><a href="#tickets">Get tickets ↗</a>';
+    '<a href="#schedule">See the programme ↓</a><a href="#tickets">Ticket info ↗</a>';
   return `<div class="pour">
     <div class="station pair-${Math.floor(i/2)+1}">
     <div class="registration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -212,12 +211,12 @@ function eventRow(s,i) {
 
 function eventInfo(s,i) {
   const [destination,caption]=related[i];
-  const extra=[info.speakers,info.workshops,info.hackathon,info.logistics,info.hunt,'','',info.prom][i];
+  const extra=[info.speakers,info.workshops,info.hackathon,info.logistics,'','','',''][i];
   return `<div class="event-info" id="${s.id}-info">
     <div class="info-title"><span>${number(i)} / ${s.theme}</span><strong>${s.name}</strong></div>
     <div class="info-description">
       <p>${s.description}</p>
-      ${s.id === 'hackathon' ? '<p class="hack-partner"><svg class="iedc-mark" aria-hidden="true" viewBox="0 0 2000 880" width="180" height="80"><image href="assets/iedc-vjec.png?v=hd" width="1414" height="2000" transform="translate(0 1220) rotate(-90)"/></svg><span>In collaboration with <strong>IEDC VJEC</strong></span></p>' : ''}
+      ${s.id === 'hackathon' ? '<p class="hack-partner"><svg class="iedc-mark" aria-hidden="true" viewBox="0 0 2000 880" width="180" height="80"><image href="/cylus-landing/assets/iedc-vjec.png?v=hd" width="1414" height="2000" transform="translate(0 1220) rotate(-90)"/></svg><span>In collaboration with <strong>IEDC VJEC</strong></span></p>' : ''}
       ${extra?`<p>${extra}</p>`:''}
       <div class="info-links">
         <a href="#${destination}">${caption} ↗</a>
@@ -300,7 +299,7 @@ const queued=new Set();
 function loadArt() {
   if(artScript) return;
   artScript=document.createElement('script');
-  artScript.src='scenes.js';
+  artScript.src='/cylus-landing/scenes.js';
   artScript.onload=()=>{
     queued.forEach(drawPlate);
     queued.clear();
@@ -311,7 +310,7 @@ function loadArt() {
 const nearEvents=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting) return;
   nearEvents.disconnect();
-  for(const img of all('.row-sketch img')) img.src='assets/preview-'+img.dataset.event+'-dark.webp';
+  for(const img of all('.row-sketch img')) img.src='/cylus-landing/assets/preview-'+img.dataset.event+'-dark.webp';
   loadArt();
 },{rootMargin:'500px 0px'});
 nearEvents.observe(events);
