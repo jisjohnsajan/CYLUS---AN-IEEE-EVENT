@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 580" fill="none" stroke="#f5efe5" stroke-width="2" stroke-linejoin="round">
+ <defs>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" opacity=".12" stroke-width="1"/></pattern>
+  <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0l7 7M7 0L0 7" stroke-width=".8"/></pattern>
+  <linearGradient id="metal"><stop stop-color="#171719"/><stop offset=".23" stop-color="#eee8dd"/><stop offset=".32" stop-color="#656463"/><stop offset=".7" stop-color="#181819"/><stop offset="1" stop-color="#a6a39e"/></linearGradient>
+  <g id="mic">
+   <path d="M99 370h12v118H99zM46 502l12-14h94l12 14v7H46z" fill="url(#metal)"/>
+   <path d="M46 502h118M92 454h26v15H92z" fill="#151518"/>
+   <g transform="rotate(27 105 373)">
+    <rect x="89" y="283" width="32" height="96" rx="6" fill="url(#metal)"/>
+    <rect x="51" y="132" width="108" height="181" rx="54" fill="#131416" stroke-width="4"/>
+    <rect x="58" y="139" width="94" height="167" rx="47" fill="url(#mesh)"/>
+    <path d="M51 214h108v16H51z" fill="url(#metal)"/>
+    <path d="M38 220v41a67 67 0 0 0 134 0v-41" stroke="#121214" stroke-width="14"/>
+    <path d="M38 220v41a67 67 0 0 0 134 0v-41" stroke-width="6"/>
+    <path d="M38 228h14m106 0h14" stroke-width="10"/>
+    <path d="M98 141v162h14V141" fill="#17181a"/>
+    <circle cx="105" cy="222" r="9" fill="#ed1616"/>
+   </g>
+   <circle cx="105" cy="373" r="18" fill="#19191b"/>
+   <circle cx="105" cy="373" r="10" fill="#ed1616"/>
+  </g>
+ </defs>
+ <path d="M16 30H524V550H16z" fill="url(#grid)" stroke-opacity=".25"/>
+ <circle cx="270" cy="289" r="224" stroke-dasharray="3 7" opacity=".55"/>
+ <circle cx="270" cy="289" r="192" opacity=".25"/>
+ <path d="M6 30h20M16 20v20M514 30h20M524 20v20M6 550h20M16 540v20M514 550h20M524 540v20M32 510h476"/>
+ <path d="M115 48h145v62h-66l-23 21v-21h-56z" fill="#19191b"/>
+ <path d="M280 48h145v62h-56v21l-23-21h-66z" fill="#ed1616" stroke="#ed1616"/>
+ <path d="M146 78h78m90 0h78" stroke-width="8" stroke-dasharray="8 25"/>
+ <use href="#mic"/><use href="#mic" transform="translate(540) scale(-1 1)"/>
+ <path d="M155 348h36l9-20 12 43 13-77 11 107 13-72 9 19 12-100 12 200 12-125 11 55 12-72 11 60 12-34 10 16h35" stroke="#ff231d" stroke-width="5"/>
+</svg>

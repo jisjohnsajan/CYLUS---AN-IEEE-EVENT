@@ -574,3 +574,28 @@ them washes the red out to pale pink, so they render unfiltered. */
 @media(max-width:760px) {
   .prize-pools div { flex:1; flex-direction:column; align-items:start; justify-content:space-between; gap:6px }
 }
+
+.workshop-gallery {
+  grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(10px,1.5vw,28px); width:100%;
+}
+.workshop-gallery figure { margin:0; border-top:2px solid var(--red) }
+.workshop-gallery svg {
+  display:block; width:100%; height:auto;
+  background:radial-gradient(#ffffff1c 1px,transparent 1px) 0 0/12px 12px,#151619;
+}
+.workshop-gallery figcaption { padding-top:12px; font:500 clamp(14px,1.1vw,19px)/1.4 var(--sans); text-transform:none }
+.workshop-gallery strong { display:block; margin-bottom:4px; font:italic 900 clamp(19px,2vw,36px)/1.1 var(--sans); letter-spacing:-.04em }
+@media(max-width:900px) { .workshop-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:24px } }
+@media(max-width:359px) { .workshop-gallery { grid-template-columns:1fr } }
+
+#station-treasure-hunt .panel-art { display:block; width:100%; height:100%; object-fit:contain }
+#station-treasure-hunt .plate-title:before { display:none }
+@media(min-width:761px) {
+  #station-treasure-hunt .plate-title { width:36%; height:24%; top:32% }
+  #station-treasure-hunt .hook { top:60%; width:35%; font-size:min(2.15vw,3.6cqh); letter-spacing:-.025em; text-wrap:balance }
+}
+@media(max-width:760px) {
+  #events #station-treasure-hunt .plate-title { height:43vw }
+  #events #station-treasure-hunt .drawing { aspect-ratio:540/580 }
+}

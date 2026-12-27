@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="cybershield" viewBox="0 0 300 160">
+    <g fill="none" stroke="#eae5dc" stroke-width="2">
+      <path d="M40 45h32l28 28h36M24 80h52l18 18h36M47 122h32l15-15h33M260 45h-32l-28 28h-36M276 80h-52l-18 18h-36M253 122h-32l-15-15h-33"/>
+      <path fill="#bc1016" stroke="#ff3933" d="M158 13l60 23-5 48q-6 41-55 66-49-25-55-66l-5-48z"/>
+      <path fill="#15161a" stroke-width="3" d="M147 13l60 23-5 48q-6 41-55 66-49-25-55-66l-5-48z"/>
+      <path stroke="#ff3730" d="M147 26l48 18-5 39q-4 30-43 54-39-24-43-54l-5-39z"/>
+      <path stroke-width="7" d="M133 74V62a14 14 0 0 1 28 0v12"/>
+    </g>
+    <rect x="122" y="70" width="50" height="37" rx="4" fill="#f8f4eb"/>
+    <path stroke="#101113" stroke-width="6" d="M147 86v12"/>
+    <circle cx="147" cy="84" r="6" fill="#101113"/>
+    <g fill="#ff3830"><circle cx="40" cy="45" r="4"/><circle cx="24" cy="80" r="4"/><circle cx="47" cy="122" r="4"/><circle cx="260" cy="45" r="4"/><circle cx="276" cy="80" r="4"/><circle cx="253" cy="122" r="4"/></g>
+  </symbol>
+  <symbol id="webcraft" viewBox="0 0 300 160">
+    <g transform="translate(54 26) skewY(-6)" stroke-width="2">
+      <rect x="26" y="18" width="182" height="110" rx="7" fill="#e41419"/>
+      <rect x="13" y="9" width="182" height="110" rx="7" fill="#17181b" stroke="#ff5146"/>
+      <rect width="182" height="110" rx="7" fill="#111215" stroke="#fff9ed"/>
+      <path stroke="#fff9ed" d="M0 23h182M16 10h5m6 0h5m6 0h5M110 10h56"/>
+      <path fill="none" stroke="#fff9ed" stroke-width="8" d="M68 45L40 66l28 21m46-42 28 21-28 21"/>
+      <path stroke="#ff322c" stroke-width="8" d="M100 38L82 94"/>
+    </g>
+    <path fill="#fff9ed" stroke="#101113" stroke-width="3" d="M214 86l45 24-19 4 12 23-11 5-12-23-12 14z"/>
+  </symbol>
+  <symbol id="designx" viewBox="0 0 300 160">
+    <g stroke="#eee8df" fill="none">
+      <path stroke-dasharray="4 5" d="M20 24h260M20 136h260M60 6v148M240 6v148"/>
+      <path stroke-width="2" d="M37 109C70 109 82 39 128 39S203 137 262 58"/>
+      <path d="M74 39h108"/>
+      <circle cx="74" cy="39" r="4"/><circle cx="182" cy="39" r="4"/>
+    </g>
+    <g transform="rotate(-12 150 80)">
+      <rect x="105" y="24" width="90" height="112" fill="#151619" stroke="#ff4439" stroke-width="2"/>
+      <path fill="#ff3026" d="M150 35h-15a15 15 0 0 0 0 30h15zm0 0h15a15 15 0 0 1 0 30h-15z"/>
+      <path fill="#fff6e9" d="M150 65h-15a15 15 0 0 0 0 30h15zm0 30h-15a15 15 0 1 0 15 15z"/>
+      <circle cx="165" cy="80" r="14" fill="none" stroke="#fff6e9" stroke-width="2"/>
+      <path fill="#fff6e9" d="M101 20h8v8h-8zM191 20h8v8h-8zM101 132h8v8h-8zM191 132h8v8h-8z"/>
+    </g>
+    <path fill="#ff3026" stroke="#fff6e9" stroke-width="2" d="M205 86l36 18-16 4-6 16z"/>
+  </symbol>
+  <symbol id="agentic-ai" viewBox="0 0 300 160">
+    <g fill="none" stroke="#eee8df" stroke-width="1.5">
+      <ellipse cx="150" cy="80" rx="116" ry="38" transform="rotate(-21 150 80)"/>
+      <ellipse cx="150" cy="80" rx="116" ry="38" transform="rotate(21 150 80)"/>
+      <path stroke="#ff4136" stroke-dasharray="5 4" d="M62 33l176 94M62 127L238 33M150 12v136"/>
+      <path fill="#131417" d="M150 22l51 29v58l-51 29-51-29V51z"/>
+      <path fill="#f32a22" d="M150 40l35 20-35 20-35-20z"/>
+      <path fill="#871016" d="M115 60l35 20v40l-35-20z"/>
+      <path fill="#ff4438" d="M185 60l-35 20v40l35-20z"/>
+      <path d="M99 51l16 9m70 0 16-9m-51 69v18"/>
+      <g fill="#ff2921"><circle cx="62" cy="33" r="7"/><circle cx="238" cy="33" r="7"/><circle cx="62" cy="127" r="7"/><circle cx="238" cy="127" r="7"/></g>
+    </g>
+  </symbol>
+</svg>

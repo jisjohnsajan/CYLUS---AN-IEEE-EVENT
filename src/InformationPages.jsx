@@ -52,11 +52,11 @@ function About() {
     <p>Students can explore technical subjects, practise presenting their work and meet peers through hands-on activities and discussion.</p>
     <h2>What’s planned</h2>
     <ul>
-      <li><strong>January 23</strong> — Participant registration, inauguration, a technical talk, a candlelight dinner and icebreakers.</li>
-      <li><strong>January 24</strong> — A Paithalmala trek, panel discussion, interactive games and a DJ session.</li>
-      <li><strong>January 25</strong> — Parallel workshops, software and hardware project competitions, financial literacy and MD sessions, games and a campfire.</li>
+      <li><strong>January 23</strong> — Participant registration, inauguration, a technical talk, dinner and icebreakers.</li>
+      <li><strong>January 24</strong> — A Paithalmala trek, panel discussion, interactive games and DJ Night.</li>
+      <li><strong>January 25</strong> — Parallel workshops, the ₹10,000 Hackathon, Session on Financial Literacy, MD Session, games and a campfire.</li>
     </ul>
-    <p>Planned workshops cover technical training, cybersecurity, web development and Figma design. See the <a href="/#schedule">three-day programme</a> for the proposed schedule.</p>
+    <p>Workshops include CyberShield: Exploring Cybersecurity & Ethical Hacking, WebCraft: Modern Web Development, DesignX: UI/UX Design with Figma, Agentic AI: Building Intelligent AI Agents. The Reels Competition has a ₹5,000 prize pool. See the <a href="/#schedule">three-day programme</a> for the schedule.</p>
     <h2>Planning your visit</h2>
     <p>Paithalmala is the proposed trek location. The main event venue has yet to be confirmed. Check with the <a href="/contact-us">organizing team</a> before making travel arrangements.</p>
     <p>Activities may change and may have separate eligibility or capacity limits. A programme listing does not guarantee admission or inclusion in a pass. Check <a href="/#tickets">registration and pricing</a> for availability.</p>

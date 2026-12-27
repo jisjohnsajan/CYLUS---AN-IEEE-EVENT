@@ -196,3 +196,9 @@ details[open] summary::after { content:'âˆ’' }
 #tickets .registration-status::before {
   content: ""; flex: 0 0 9px; height: 9px; border-radius: 50%; background: #ff5965;
 }
+
+#schedule ol li { padding:12px 0; gap:8px; grid-template-columns:minmax(90px,30%) 1fr }
+.session-detail,.reels-entry p { font:450 15px/1.55 var(--sans); margin-top:8px; text-transform:none }
+.reels-entry { margin-top:18px; font:700 16px var(--sans) }
+.reels-entry summary { cursor:pointer }
+.reels-entry summary::marker { color:var(--red) }

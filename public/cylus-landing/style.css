@@ -477,3 +477,5 @@ footer i { color: #be0708; font-style: normal }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+.poster .blueprint, footer .coordinates, footer .code, footer .baseline { display:none }

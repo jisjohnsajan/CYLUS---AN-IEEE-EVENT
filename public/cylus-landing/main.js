@@ -76,7 +76,9 @@ function terrain(w,h) {
 }
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const number = i => '0'+(i+1);
+// Preserve the artwork indices while displaying stations by first scheduled appearance.
+const order = [0,3,4,5,7,1,2,6];
+const number = i => '0'+(order.indexOf(i)+1);
 const link = i => '#station-'+stations[i].id;
 for (const node of all('[data-info]')) node.innerHTML=info[node.dataset.info];
 $('.date > span').textContent='2027';
@@ -86,13 +88,14 @@ for (const a of all('[href^="mailto:"]')) a.href=a.href.replace('mailto:','mailt
 $('#contact a').prepend(info.email);
 
 info.days.forEach((day,i)=>{
-  $('#day'+(i+1)).innerHTML=day.map((item,index)=>`<li><small>${String(index+1).padStart(2,"0")} /</small>${typeof item==='number'?
-    `<a href="${link(item)}">${stations[item].name} ↗</a>`:item}</li>`).join('');
+  $('#day'+(i+1)).innerHTML=day.map(([time,item])=>{
+    const details = item===1 ? info.workshops : item===2 ? info.hackathon :
+      item===0 ? 'Dr. B. S. Manoj, Chair, IEEE Kerala Section' : '';
+    const label = typeof item==='number' ?
+      `<a href="${link(item)}">${stations[item].name} ↗</a>` : item;
+    return `<li><small>${time}</small><div>${label}${details ? `<div class="session-detail">${details}</div>` : ''}</div></li>`;
+  }).join('');
 });
-$('.activities').innerHTML=[0,3,6,3].map((i,j)=>{
-  const [tag,name]=j===3?['04',stations[i].id]:acts[j].split(' — ');
-  return `<button data-panel="${link(i).slice(1)}"><b>${tag}</b><span>/</span>${name}</button>`;
-}).join('');
 // The poster pairs have different lettering proportions. Values are measured
 // cap boxes on the 1280 × 800 and 900 × 800 reference sheets.
 const lettering = [
@@ -100,7 +103,7 @@ const lettering = [
   [[529,134]],
   [[407,163]],
   [[405,147],[217,36,164]],
-  [[344,94],[263,115,103]],
+  [[280,102],[344,71,114]],
   [[344,82],[258,112,92]],
   [[377,137]],
   [[245,115],[383,113,125]]
@@ -161,9 +164,10 @@ function stationBody(s,i) {
     `<button aria-label="Tile ${k+1}" aria-pressed="${k===7}"></button>`)}</div>`:'';
   const icons=s.icons.split(' ');
   const chips=s.chips.map((chip,j)=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${chipIcons[icons[j]]}"/></svg>${chip}</li>`).join('');
-  const next=i<7?`<a class="next" href="${link(i+1)}" aria-label="Next station, ${stations[i+1].name}">→</a>`:'';
+  const following=order[order.indexOf(i)+1];
+  const next=following!==undefined?`<a class="next" href="${link(following)}" aria-label="Next station, ${stations[following].name}">→</a>`:'';
   const footer=i<4?`<span>16:9 &nbsp; — &nbsp; Section ${number(i)}</span>`:i<6?'<a href="#home">CYLUS <em>/</em> IEEE</a>':
-    i===6?`<a href="${link(i+1)}">08 / ${stations[i+1].name} →</a>`:
+    following===6?`<a href="${link(following)}">08 / ${stations[following].name} →</a>`:
     '<a href="#schedule">See the programme ↓</a><a href="#tickets">Ticket info ↗</a>';
   return `<div class="pour">
     <div class="station pair-${Math.floor(i/2)+1}">
@@ -189,11 +193,14 @@ function stationBody(s,i) {
     <i class="meniscus" aria-hidden="true"></i>
     </div>`;
 }
-$('.panels').innerHTML=stations.map((s,i)=>`
+$('.panels').innerHTML=order.map(i=>{
+  const s=stations[i];
+  return `
   <article class="event-unit" id="station-${s.id}">
     ${eventRow(s,i)}
     <div class="station-body" id="${s.id}-body"></div>
-  </article>`).join('');
+  </article>`;
+}).join('');
 
 function eventRow(s,i) {
   const [act,action]=acts[s.act].split(" — ");
@@ -209,9 +216,20 @@ function eventRow(s,i) {
   </h3>`;
 }
 
+function workshopGallery() {
+  return '<div class="workshop-gallery">' + info.workshops.split('<br>').map(label=>{
+    const [name, topic] = label.split(': ');
+    const icon = name.toLowerCase().replaceAll(' ', '-');
+    return `<figure>
+      <svg viewBox="0 0 300 160" aria-hidden="true"><use href="/cylus-landing/assets/workshop-art.svg#${icon}"/></svg>
+      <figcaption><strong>${name}</strong>${topic}</figcaption>
+    </figure>`;
+  }).join('') + '</div>';
+}
+
 function eventInfo(s,i) {
   const [destination,caption]=related[i];
-  const extra=[info.speakers,info.workshops,info.hackathon,info.logistics,'','','',''][i];
+  const extra=[info.speakers,null,info.hackathon,info.logistics,'','','',''][i];
   return `<div class="event-info" id="${s.id}-info">
     <div class="info-title"><span>${number(i)} / ${s.theme}</span><strong>${s.name}</strong></div>
     <div class="info-description">
@@ -224,13 +242,14 @@ function eventInfo(s,i) {
       </div>
     </div>
     <button type="button" class="collapse" aria-label="Collapse ${s.name}">Collapse <span aria-hidden="true">−</span></button>
+    ${s.id === 'workshops' ? workshopGallery() : ''}
   </div>`;
 }
 
 function setOpen(unit,open) {
   const body=unit.querySelector('.station-body');
   if(open && !body.firstElementChild) {
-    const i=units.indexOf(unit);
+    const i=order[units.indexOf(unit)];
     body.innerHTML=stationBody(stations[i],i);
     observer.observe(body.querySelector('.station'));
     prepare.observe(body.querySelector('.drawing'));
@@ -310,7 +329,7 @@ function loadArt() {
 const nearEvents=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting) return;
   nearEvents.disconnect();
-  for(const img of all('.row-sketch img')) img.src='/cylus-landing/assets/preview-'+img.dataset.event+'-dark.webp';
+  for(const img of all('.row-sketch img')) img.src=img.dataset.event==='treasure-hunt' ? '/cylus-landing/assets/panel-discussion.svg' : '/cylus-landing/assets/preview-'+img.dataset.event+'-dark.webp';
   loadArt();
 },{rootMargin:'500px 0px'});
 nearEvents.observe(events);

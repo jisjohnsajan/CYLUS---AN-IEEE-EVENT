@@ -44,9 +44,10 @@ function chromeRing(i){
     </g></svg></div>`;
 }
 function scene(s,i,preview=false){
+  if(s.id==='treasure-hunt') return '<img class="panel-art" src="/cylus-landing/assets/panel-discussion.svg" alt="">';
   if(i===3 && PAITHALMALA_PHOTO) return `<img src="${PAITHALMALA_PHOTO}" alt="Paithalmala">`;
   const width=[680,690,600,630,513,600,518,518][i], height=[680,680,680,692,688,445,674,674][i];
-  const art=[microphone,bench,laptop,hills,treasure,arena,campsite,deck][i](s,preview);
+  const art=[microphone,bench,laptop,hills,null,arena,campsite,deck][i](s,preview);
   const id='draft'+i;
   return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="${(i===2 || i===5 || i===6) ? 'xMidYMid meet' : 'none'}" aria-hidden="true"
     stroke="${black}" stroke-linejoin="round" fill="none">
@@ -282,43 +283,6 @@ function hills(s){
       ${repeat(5,i=>at(190+i*22,550-i*16,hiker,i%2?12:4))}</g>
     ${note(170,77,'FIG. 04',16)}${line('M170 84H230L251 111M135 0V674M135 646H607',black,.75)}
     ${summit}${dimension(137,668,426)}${note(234,686,info.coordinates,13)}${tick(135,0)}${tick(592,0)}`;
-}
-
-function treasure(s,preview){
-  const trees=repeat(8,i=>at(i*27,0,line('M0 15V4M-5 1L0 8L5 -2',black,.7)+
-    repeat(3,j=>dot(-5+j*5,4*Math.cos(j*4),7,'none','#716c60'))));
-  const block=(x,y,w,h,angle=0)=>at(x,y,box(0,6,w,h,black)+box(0,0,w,h)+
-    line(`M${w+6} 1V${h+10}H-4V-4H${w+6}Z`,black,.45,dashed),angle);
-  const campus=at(164,132,
-    line('M-18 -110L-31 440M-24 -110L-37 440M-51 -110L-64 440M-58 -110L-72 440M-95 80H-54M-88 105H-54M-60 340H370M-60 367H350',black,1.8)+
-    line('M13 -79V-11H238L410 16M18 -86V-16H244L412 8M29 26H223Q256 26 255 48V131Q256 163 216 163H34Q1 163 1 137V43Q1 26 29 26ZM8 176H101Q126 176 126 198V317H12Q2 317 2 299V194Z',black,.9)+
-    line('M-150 73H-96V-99H-140M-64 116H-168M-78 326H-160V148H-80M165 381H-70M144 328V191Q144 178 157 178H220Q267 178 267 119V39L415 60',black,.7)+
-    repeat(8,i=>line('M'+(130+i*3)+' 36v18M'+(141+i*3)+' 94v39',black,.55))+
-    line('M5 8H233L387 33M5 16H231L385 41M15 169H239M118 178V324M4 331H277M-2 190H114M94 197V309M218 72V155',black,.6)+
-    block(31,45,62,74)+block(38,117,58,13)+block(112,62,33,38)+block(161,45,63,23)+block(188,74,20,45)+block(165,91,20,30)+
-    block(101,97,26,39)+block(30,202,51,97)+block(158,212,29,41)+block(187,254,40,19)+block(168,287,45,22)+
-    at(267,12,group('scale(.57)',trees),12)+at(259,166,group('scale(.63)',trees),78)+at(141,180,group('scale(.47)',trees),79)+at(43,-44,trees)+at(-89,204,trees,90)+at(155,371,trees)+at(44,144,group('scale(.55)',trees))+
-    repeat(6,i=>group(`translate(${3*i} ${3*i})`,line('M396 41C309 4 281 27 289 85C297 143 233 158 255 220S353 284 313 351Q367 367 398 278',black,.5)))+
-    line('M-113 197H-83M-107 202V272H-153M-113 222H-153M-113 246H-153M32 397H113V444H208V390M39 404H106V450H214',black,.8),31);
-  const pins=[[167,143],[108,263],[209,334],[360,275],[232,522]];
-  const trail=line('M167 143L108 263L209 334Q368 444 360 275Q405 330 332 390L232 522',red,3.6,'stroke-linecap="round" stroke-dasharray="1 5" class="trail"')+
-    pins.map(([x,y],i)=>at(x,y,fill('M-15 -22L0 0L15 -22Z',red,black)+dot(0,-22,16)+dot(0,2,4,red)+note(-8,-16,'0'+(i+1),16))).join('')+
-    at(49,337,note(0,0,'CHECKPOINT',11),-60)+note(170,163,'START',13)+note(241,543,'FINISH',12);
-  const compass=at(402,111,dot(0,0,42)+radial(4,fill('M0 -46L7 0H-7Z',black)+fill('M0 -46V0H-7Z',paper,black,.6)+fill('M-25 -25L0 -5V0L-5 0Z'))+fill('M0 -39L7 0H0Z',red)+note(-4,-51,'N')+note(-4,61,'S')+note(49,5,'E')+note(-59,5,'W'));
-  const card=at(368,455,fade(.17,box(5,5,120,198,black,6))+box(0,0,120,198,paper,6)+
-    line('M0 21H120M19 1V21M15 114H102M15 121H102M15 129H86M15 137H57M7 160H113')+
-    tick(10,10,red)+note(33,42,'Clue 01',15)+note(43,103,'?',74)+
-    note(15,185,s.caption,16)+line('M91 149l8 -10',red,2),10);
-  if(preview) return fill('M40 106L160 55L287 109L423 51V408L287 466L160 412L40 463Z',paper,black,7)+
-    line('M160 55V412M287 109V466M42 164L420 328M45 346L400 202',black,4)+
-    line('M91 339L195 186L309 293L408 122',red,14,'stroke-dasharray="12 9"')+
-    dot(91,339,15,red)+dot(195,186,15,red)+dot(309,293,15,red)+
-    group('translate(-400 -94) scale(2)',compass);
-  return '<defs><clipPath id="town"><rect x="15" y="46" width="453" height="582"/></clipPath></defs>'+
-    hatch('M15 18V670M469 19V665M0 46H489M0 626H487')+
-    dimension(15,29,454)+dimension(492,625,579,'',-90)+
-    '<g clip-path="url(#town)">'+campus+'</g>'+compass+trail+card+
-    tick(0,46)+tick(0,626)+note(42,67,'FIG. 05',18)+line('M29 65l8 -10',red,2)+line('M32 77H109');
 }
 
 function arena(s,preview){

@@ -1,23 +1,37 @@
-// Organiser copy and proposed programme. Station indices are zero-based.
+// Organiser copy and programme. Station indices are zero-based.
 const PAITHALMALA_PHOTO = ''; // Optional duotone replacement
 const info = {
   date: '23–25 Jan',
   venue: 'IEEE SB',
-  speakers: 'The programme includes a technical talk on January 23, a panel discussion on January 24 and financial literacy and MD sessions on January 25.',
+  speakers: 'Dr. B. S. Manoj, Chair of IEEE Kerala Section, gives the opening technical talk on January 23. The panel discussion follows on January 24. January 25 features the Session on Financial Literacy and the MD Session.',
   hackathon: 'Hackathon prize pool: &#8377;10,000.',
-  workshops: 'Planned categories include technical training, cybersecurity, web development and Figma design.',
+  workshops: 'CyberShield: Exploring Cybersecurity & Ethical Hacking<br>WebCraft: Modern Web Development<br>DesignX: UI/UX Design with Figma<br>Agentic AI: Building Intelligent AI Agents',
   registration: 'Registration is closed. You can review ticket prices now, but payments are not yet open.',
   email: 'ieeesb@vjec.ac.in',
   address: 'IEEE Student Branch VJEC<br>Vimal Jyothi Engineering College<br>Chemperi, Kannur, Kerala, India',
-  about: 'IEEE Student Branch VJEC brings students together for workshops, technical talks, software and hardware project competitions, a panel discussion, games and a proposed Paithalmala trek. The main event venue is not yet confirmed.',
+  about: 'IEEE Student Branch VJEC brings students together for workshops, technical talks, a hackathon, a Reels Competition, a panel discussion, games and the Paithalmala trek. The main event venue is not yet confirmed.',
   coordinates: 'IEEE SB / VJEC',
   field: 'The proposed January 24 trek takes place at Paithalmala in Kerala’s Kannur district.',
   logistics: 'Participation is subject to eligibility, weather and safety conditions. Check with the organizers before planning travel.',
   pack: 'Start with walking shoes and a refillable water bottle. Follow the organizers’ safety briefing and packing instructions.',
   days: [
-    ['Participant registration', 'Inauguration', 0, 'Candlelight dinner', 'Icebreakers and interactive sessions'],
-    ['Breakfast', 3, 'Lunch', 4, 5, 'Dinner', 7],
-    ['Breakfast', 1, 2, 'Lunch', 'Financial literacy session', 'MD session', 5, 6, 'Dinner and event conclusion']
+    [
+      ['4:30–5:45 PM','Registration'],
+      ['5:45–6:30 PM','Inauguration with Dr. B. S. Manoj, Chair, IEEE Kerala Section'],
+      ['6:30–7:00 PM',0], ['7:00–8:00 PM','Dinner'],
+      ['8:00–9:45 PM','Icebreaking / Interactive Session']
+    ],
+    [
+      ['7:00–8:00 AM','Breakfast'], ['8:00 AM–1:00 PM',3], ['1:00–2:00 PM','Lunch'],
+      ['2:00–4:00 PM',4], ['4:00–4:30 PM','Tea Break'], ['4:30–6:00 PM',5],
+      ['6:00–7:00 PM','Dinner'], ['7:00–9:30 PM',7]
+    ],
+    [
+      ['8:00–8:45 AM','Breakfast'], ['9:00 AM–12:00 PM',1], ['9:00 AM–12:00 PM',2],
+      ['12:00–1:00 PM','Lunch'], ['1:00–2:00 PM','Session on Financial Literacy'],
+      ['2:00–4:00 PM','MD Session'], ['4:00–4:30 PM','Tea Break'],
+      ['4:30–6:30 PM',5], ['6:30–8:30 PM',6], ['8:30–9:45 PM','Dinner']
+    ]
   ],
 };
 const acts = ['Act I — Build','Act II — Explore','Act III — Celebrate'];
@@ -48,7 +62,7 @@ const stations = [
     "theme": "THE LAB",
     "act": 0,
     "hook": "Learn by working on a problem.",
-    "description": "Parallel workshops are planned for the third morning.",
+    "description": "Choose one workshop on January 25, from 9 AM to noon.",
     "chips": ["HANDS-ON", "25 JAN", "PARALLEL TRACKS"],
     "title": ["WORKSHOPS"],
     "icons": "hand laptop layers",
@@ -57,13 +71,13 @@ const stations = [
   },
   {
     "id": "hackathon",
-    "name": "PROJECT COMPETITIONS",
+    "name": "HACKATHON",
     "theme": "THE BUILD",
     "act": 0,
-    "hook": "From a working idea to a project demonstration.",
-    "description": "Students can present software and hardware projects in the planned competitions on January 25.",
-    "chips": ["DAY 3", "SOFTWARE", "HARDWARE"],
-    "title": ["PROJECTS"],
+    "hook": "Build a working prototype in three hours.",
+    "description": "Take on the Hackathon on January 25 from 9 AM to noon. It runs alongside the four workshops.",
+    "chips": ["DAY 3", "9 AM – NOON", "₹10,000"],
+    "title": ["HACKATHON"],
     "icons": "team clock code",
     "cue": "Explore",
     "caption": "Build / Break / Ship"
@@ -86,13 +100,13 @@ const stations = [
     "name": "PANEL DISCUSSION",
     "theme": "THE EXCHANGE",
     "act": 1,
-    "hook": "Hear different perspectives on a shared question.",
-    "description": "The proposed second-day panel follows lunch and precedes interactive games.",
+    "hook": "One question. Many viewpoints.",
+    "description": "Join the panel on January 24 from 2 to 4 PM to hear how different speakers approach the same question.",
     "chips": ["24 JAN", "DAY 2", "DISCUSSION"],
     "title": ["PANEL", "DISCUSSION"],
     "icons": "team pin target",
     "cue": "Explore",
-    "caption": "Panel / 05"
+    "caption": "Panel / 03"
   },
   {
     "id": "games",
@@ -122,13 +136,13 @@ const stations = [
   },
   {
     "id": "prom",
-    "name": "DJ SESSION",
+    "name": "DJ NIGHT",
     "theme": "THE FLOOR",
     "act": 2,
     "hook": "An evening of music.",
-    "description": "A DJ session is planned after dinner on January 24.",
+    "description": "DJ Night starts after dinner on January 24.",
     "chips": ["24 JAN", "DAY 2", "MUSIC"],
-    "title": ["DJ", "SESSION"],
+    "title": ["DJ", "NIGHT"],
     "icons": "disc levels star",
     "cue": "Explore",
     "caption": "Tempo / Light / Floor"
