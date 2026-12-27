@@ -234,7 +234,7 @@ function eventInfo(s,i) {
     <div class="info-title"><span>${number(i)} / ${s.theme}</span><strong>${s.name}</strong></div>
     <div class="info-description">
       <p>${s.description}</p>
-      ${s.id === 'hackathon' ? '<p class="hack-partner"><svg class="iedc-mark" aria-hidden="true" viewBox="0 0 2000 880" width="180" height="80"><image href="/cylus-landing/assets/iedc-vjec.png?v=hd" width="1414" height="2000" transform="translate(0 1220) rotate(-90)"/></svg><span>In collaboration with <strong>IEDC VJEC</strong></span></p>' : ''}
+      ${s.id === 'hackathon' ? '<p class="hack-partner"><svg class="iedc-mark" aria-hidden="true" viewBox="0 0 2000 880" width="180" height="80"><image href="/cylus-landing/assets/iedc-vjec.webp" width="1414" height="2000" transform="translate(0 1220) rotate(-90)"/></svg><span>In collaboration with <strong>IEDC VJEC</strong></span></p>' : ''}
       ${extra?`<p>${extra}</p>`:''}
       <div class="info-links">
         <a href="#${destination}">${caption} ↗</a>
@@ -368,8 +368,11 @@ const observer=new IntersectionObserver(entries=>{
 
 // Reveal the fixed navigation once the landing has scrolled out of view.
 const landing=document.querySelector('#home');
+let barVisible;
 function syncBar() {
   const show=landing.getBoundingClientRect().bottom<=1;
+  if (barVisible === show) return;
+  barVisible = show;
   guideBar.classList.toggle('revealed',show);
   guideBar.inert=!show;
 }

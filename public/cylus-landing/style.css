@@ -479,3 +479,14 @@ footer i { color: #be0708; font-style: normal }
 }
 
 .poster .blueprint, footer .coordinates, footer .code, footer .baseline { display:none }
+
+/* Blend the dark backing of the corner artwork into the hero. */
+[data-theme=dark] .landing#home { background-color:#101113 }
+.landing .slash { mix-blend-mode:lighten; opacity:1 }
+.poster::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:center/contain no-repeat url(assets/hero-lines.svg);
+}
+@media(max-width:760px) {
+  .poster::before { inset-inline:6%; background-size:100% 100% }
+}

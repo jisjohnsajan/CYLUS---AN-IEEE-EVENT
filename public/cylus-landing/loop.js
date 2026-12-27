@@ -338,9 +338,12 @@
     const history = [];
     const trail = new Float32Array(30);
     const lifetime = 520;
-    let pointer, entered = 0;
+    let pointer, entered = 0, cursorFrame;
     function clear() {
-      if (pointer) history.push({...pointer,time:performance.now()});
+      if (!pointer) return;
+      if (cursorFrame) cancelAnimationFrame(cursorFrame);
+      cursorFrame = 0;
+      history.push({...pointer,time:performance.now()});
       pointer = null;
       poster.classList.remove('over-glass');
     }
@@ -367,7 +370,11 @@
       }
       pointer = {x,y,time};
       history.push(pointer);
-      poster.classList.toggle('over-glass', !!project(spine,x,y));
+      // Preserve the full stroke, but only hit-test the cursor once per frame.
+      if (!cursorFrame) cursorFrame = requestAnimationFrame(() => {
+        cursorFrame = 0;
+        if (pointer) poster.classList.toggle('over-glass', !!project(spine,pointer.x,pointer.y));
+      });
     }
     window.addEventListener('pointermove',move);
     window.addEventListener('pointerdown',move);
@@ -518,8 +525,11 @@
       const ratio = touch.matches
         ? Math.min(devicePixelRatio, 2, 1280 / canvas.clientWidth)
         : Math.min(devicePixelRatio, 1920 / canvas.clientWidth);
-      canvas.width = Math.round(canvas.clientWidth * ratio);
-      canvas.height = Math.round(canvas.clientHeight * ratio);
+      const width = Math.round(canvas.clientWidth * ratio);
+      const height = Math.round(canvas.clientHeight * ratio);
+      if (!width || !height || (canvas.width === width && canvas.height === height)) return;
+      canvas.width = width;
+      canvas.height = height;
       gl.viewport(0, 0, canvas.width, canvas.height);
     });
     resize.observe(canvas);
@@ -533,7 +543,7 @@
       frame = requestAnimationFrame(render);
       // Keep touch interaction responsive, but avoid redrawing the idle
       // reflections at a phone's full 90/120 Hz refresh rate.
-      if(touch.matches && !active && now-previous < 31) return;
+      if (!active && now-previous < (touch.matches ? 31 : 16)) return;
       const dt = Math.min(50,now-previous);
       previous = now;
       const wake = advance(now);
@@ -543,7 +553,8 @@
         gl.uniform3fv(trail,wake.trail);
         gl.uniform4fv(bounds,wake.bounds);
       }
-      star.style.opacity = wake?.star ?? 1;
+      const opacity = String(wake?.star ?? 1);
+      if (star.style.opacity !== opacity) star.style.opacity = opacity;
       const follow = 1-Math.exp(-dt/96);
       x += (targetX - x)*follow;
       y += (targetY - y)*follow;

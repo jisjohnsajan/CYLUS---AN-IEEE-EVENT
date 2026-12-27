@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke="#ede8dc" stroke-width="1.5">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".24" stop-color="white" stop-opacity=".25"/>
+      <stop offset=".76" stop-color="white" stop-opacity=".25"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <path id="cross" d="M-8 0H8M0-8V8"/>
+
+  </defs>
+  <g stroke="url(#fade)">
+    <path d="M302 104H564L588 80H722L746 104H772M828 104H854L878 80H1012L1036 104H1298"/>
+    <path d="M314 116H570L593 93H708M892 93H1007L1030 116H1286" stroke-width="1"/>
+    <path d="M470 129H692M908 129H1130" stroke-dasharray="2 8"/>
+  </g>
+  <g id="fin" stroke="none" fill="#f6efe4" opacity=".52">
+    <path d="M719 119l12-14h6l-12 14zm12 0 12-14h6l-12 14z"/>
+    <path fill="#ff271d" d="M743 119l12-14h11l-13 14z"/>
+  </g>
+  <use href="#fin" transform="translate(1600 0) scale(-1 1)"/>
+  <path d="M776 104l24-24 24 24-24 24z" opacity=".24"/>
+  <g opacity=".32">
+    <use href="#cross" x="372" y="104"/><use href="#cross" x="1228" y="104"/>
+
+    <path d="M92 789H258L283 764H446L475 793H594M125 801H262L287 776H405"/>
+    <path d="M139 816H490" stroke-dasharray="2 9"/>
+    <use href="#cross" x="594" y="793"/>
+  </g>
+  <g fill="#f22624" stroke="none" opacity=".76">
+    <circle cx="446" cy="764" r="4"/>
+    <path d="M800 89Q801 103 815 104Q801 105 800 119Q799 105 785 104Q799 103 800 89"/>
+    <path d="M99 774l9-13h8l-9 13zm14 0 9-13h8l-9 13zm14 0 9-13h8l-9 13z"/>
+  </g>
+</svg>
