@@ -1,0 +1,221 @@
+/* Public event story. Keep every scene legible without scroll timelines. */
+.journey { --signal:#ff3628; --night:#09090b; overflow:clip; isolation:isolate }
+.journey .guide { position:relative; background:transparent }
+.journey .rail {
+  position:fixed; inset:0 auto 0 0; width:3px; background:var(--signal);
+  z-index:8; display:none; transform-origin:top; pointer-events:none
+}
+.journey .guide :is(.sheet,.spread,.chapter) { scroll-margin-top:62px; isolation:isolate; position:relative }
+.journey .guide :is(.sheet,.spread) { padding:clamp(72px,9vw,164px) var(--gutter); border:0 }
+.journey .guide :is(.sheet h2,.spread h3,.headline h2) {
+  font:400 clamp(48px,7.3vw,142px)/1.02 Anton,Impact,sans-serif; text-transform:uppercase;
+  transform:skew(-8deg); letter-spacing:-.025em; margin:0; padding:0 .055em
+}
+.journey .guide :is(.headline,.spread) i { color:var(--signal); font-style:normal }
+.journey .guide :is(.label,.headline span,.caption) { font:500 clamp(12px,1vw,16px)/1.4 var(--mono); letter-spacing:.12em; color:inherit }
+.journey .guide :is(.label,.headline span,.caption)::before {
+  content:""; display:inline-block; width:34px; height:11px; flex:none;
+  background:repeating-linear-gradient(110deg,var(--signal) 0 7px,transparent 7px 11px); transform:skew(-14deg)
+}
+.journey .guide .label:after { opacity:.33 }
+.journey .guide .spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:6vw; overflow:clip }
+.journey .spread p { font:480 clamp(17px,1.5vw,23px)/1.52 var(--sans); text-transform:none; max-width:38ch; margin:24px 0 0 }
+.journey .spread a { display:inline-flex; align-items:center; min-height:46px; border-bottom:2px solid var(--signal); margin-top:18px }
+.journey .guide a:hover { color:#ff766b }
+.journey .guide a.passlink:hover { color:black }
+.journey .guide :is(.sheet a,button,summary):focus-visible { outline:3px solid #fff; outline-offset:4px }
+.journey .guide .indexbar { background:#08090ae8; border-bottom-color:#fff1; backdrop-filter:none }
+
+
+/* The only canvas behind the guide is a non-interactive scenery layer.
+   The poster retains its independent liquid hit surface. */
+.journey cylus-flight {
+  position:fixed; inset:0; pointer-events:none; z-index:-1; display:block; overflow:clip;
+  background:radial-gradient(ellipse at 67% 48%,#66201c,#180c0d 46%,#07080a 84%)
+}
+.journey cylus-flight canvas { width:100%; height:100%; display:block; opacity:0 }
+.journey cylus-flight canvas.active { opacity:1 }
+.journey cylus-flight:not(:has(.active))::before {
+  content:""; position:absolute; width:82vmin; aspect-ratio:1; left:71%; top:47%;
+  transform:translate(-50%,-50%) rotate(-25deg) skew(-9deg);
+  border-radius:50%; box-shadow:0 0 8vmin #fd2b1f42,inset 0 0 8vmin #fd2b1f42;
+  background:repeating-conic-gradient(#ff3b26 0deg 1deg,transparent 1.25deg 5deg),
+    repeating-radial-gradient(closest-side,transparent 0 13%,#dfd4cc80 13.3% 13.55%,transparent 14%);
+  mask-image:radial-gradient(closest-side,transparent 53%,#000 54% 57%,transparent 58% 77%,#0008 78% 81%,transparent 82% 93%,#fff 94% 95%,transparent 96%)
+}
+.journey .opening { position:relative }
+.journey .opening #home.landing {
+  background:radial-gradient(ellipse at 65% 50%,#53241d27,transparent 42%),
+             linear-gradient(#090b11b0,transparent 38% 58%,#060608aa)
+}
+.journey #home .trace .spark { filter:drop-shadow(0 0 8px #f30a) }
+.journey .copyright { color:inherit; text-decoration:none; font-size:clamp(11px,1vw,14px); padding:8px; white-space:nowrap }
+.journey .unwind { display:none; overflow:visible; stroke:#fa351e; stroke-width:3; fill:none; filter:drop-shadow(0 0 6px #f3250c) }
+.journey .guide #events { background:transparent; border:0; --stock:#101113 }
+.journey .guide #about { background:none; padding-block:clamp(110px,15svh,196px) 8svh }
+.journey #about h2 { font-size:clamp(64px,min(8vw,13svh),140px) }
+.journey #about>.label { max-width:46% }
+.journey #about .split { display:block; max-width:46% }
+.journey #about .lead { max-width:25ch; margin-top:32px }
+.journey #about .event-credits { margin-top:9svh }
+.journey #about .event-credits p { margin:0; padding-left:18px }
+.journey .guide #speakers { background:transparent }
+.journey .guide .spread {
+  min-height:109svh; padding-block:clamp(105px,16svh,196px) 12svh; text-shadow:0 2px 16px #07070799
+}
+.journey .spread:before,.journey #about:before {
+  content:""; position:absolute; inset:0; background:linear-gradient(90deg,#050508e8,transparent 61%);
+  mask-image:linear-gradient(transparent,#000 23% 79%,transparent); z-index:-1; pointer-events:none
+}
+.journey .guide .lab-tracks:before { transform:scaleX(-1) }
+.journey .guide .lab-tracks .bench { grid-column:2 }
+.journey .lab-tracks h3 { font-size:clamp(56px,5.2vw,105px) }
+.journey .spread details { margin-top:26px; border-color:#fff4 }
+.journey .spread summary { font-size:clamp(18px,1.55vw,24px); letter-spacing:-.015em }
+.journey .spread details p { margin-top:0 }
+.journey .spread details p+p { margin-top:12px }
+.journey .speaker-links { display:flex; gap:0 24px; flex-wrap:wrap }
+.journey .sprint p,.journey .reel p:not(details p) { color:#ff806c; font-weight:760 }
+.journey .reel h3 { font-size:min(10vw,182px) }
+.journey .tracks { font:480 clamp(14px,1.13vw,19px)/1.35 var(--sans); text-transform:none; margin-top:22px }
+.journey .tracks a { display:flex; margin:0; gap:4%; padding:12px 0; border-bottom:1px solid #ffffff42 }
+.journey .tracks strong { display:block; font-size:1.47em; letter-spacing:-.04em }
+.journey .tracks svg { width:20%; flex:none }
+.journey .tracks a:is(:hover,:focus-visible) { border-color:var(--signal); background-color:#ff302514 }
+
+/* The three main chapter titles are caught inside the aperture. */
+.journey .guide #field { overflow:visible; padding:0 }
+.journey .stage { min-height:440px; height:100svh; position:relative; display:grid; place-items:center; overflow:clip }
+.journey .headline { width:100%; text-align:center; position:relative; text-shadow:0 4px 26px #08050680 }
+.journey .headline span { display:flex; align-items:center; gap:16px; justify-content:center; margin-bottom:clamp(18px,2vw,36px) }
+.journey .stage .headline h2 { font-size:min(17vw,30svh); line-height:1.1 }
+.journey .guide .night h2 { font-size:min(13.5vw,21svh) }
+.journey #field .headline h2 { font-size:min(15vw,23svh); color:#fff8e8 }
+.journey #field .headline { text-shadow:0 4px 18px #24140080; top:-6% }
+.journey #field .headline span { color:#27120e; font-weight:800; text-shadow:0 0 10px #fff3cb }
+.journey .caption {
+  position:absolute; bottom:9svh; display:flex; align-items:center; gap:14px;
+  text-shadow:0 1px 9px #000; text-align:center; max-width:86%
+}
+.journey .guide .stage .caption:before { height:2px; width:4vw; transform:none; background:var(--signal) }
+.journey .field-notes #ridge { position:absolute; bottom:0; left:0; width:100%; margin:0; opacity:.1; z-index:-1 }
+.journey .guide .duet { align-items:start; padding-top:61svh; min-height:113svh }
+.journey .guide .duet h3 { font-size:min(5.35vw,95px) }
+.journey .guide .duet:before { background:linear-gradient(transparent 36%,#09090bba 55%,#09090b) }
+.journey .night .headline { text-shadow:0 3px 4px #631007,0 0 20px #360806,0 0 36px #460703 }
+.journey .night .headline:before {
+  content:""; position:absolute; inset:-26% 0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse,#330503ac,transparent 61%)
+}
+.journey .duet .label { margin-bottom:20px }
+.journey #station-guide { scroll-margin-top:68px; padding-top:clamp(76px,14vw,222px); background:linear-gradient(transparent,#0c0c0e 75%) }
+.journey .panels { background:#0c0c0e }
+.journey #schedule { background:linear-gradient(#0c0c0e,#0c0c0ed9 60%,transparent) }
+.journey #schedule ol { border-left:1px solid #ff493d; padding-left:22px }
+.journey #schedule li { position:relative }
+.journey #schedule li:before { content:""; position:absolute; left:-27px; width:9px; height:9px; border-radius:50%; background:var(--signal); box-shadow:0 0 12px #ff3727 }
+.journey #schedule .days button { min-height:48px; padding:12px clamp(12px,2vw,24px) }
+
+/* Satin card with a bevel, a reflected strip light and a separate orbit. */
+.journey #tickets { overflow:clip; background:linear-gradient(90deg,#08080bc9,transparent 73%) }
+.journey #tickets>div:first-child { max-width:93%; position:relative; z-index:1 }
+.journey .pass-stage { position:relative; isolation:isolate; perspective:1150px }
+.journey #tickets .stub {
+  position:relative; isolation:isolate; margin:auto; width:87%; border:2px solid transparent; overflow:hidden;
+  background:linear-gradient(125deg,#151517,#2a292c 20%,#0c0c0e 45%,#18181b) padding-box,
+    linear-gradient(168deg,#fff9ef,#1d1e22 23%,#776b67 38%,#181313 49%,#e93116 77%,#fff2dc 89%,#1b0d0b) border-box;
+  border-radius:13px; box-shadow:0 3px 0 #55130d,0 6px 0 #211313,0 32px 60px #080203b3;
+  transform:rotate(-4deg)
+}
+.journey #tickets .stub:before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url(/cylus-landing/assets/contours.svg) top right/90% auto no-repeat; filter:invert(1); opacity:.32
+}
+.journey #tickets .stub:after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(116deg,transparent 27%,#fff1 42%,#fff2 45%,transparent 55%,#fff1 56%,transparent 63%)
+}
+.journey #tickets .stub>div:first-child { text-shadow:2px 2px #db1b0d; gap:18px }
+.journey #tickets .stub small { text-shadow:none; text-align:right }
+.journey #tickets .stub .registration-status { background:#1c1112; border-color:#93403b }
+.journey #contact { padding-bottom:30px; overflow:clip; background:#09090b }
+
+.journey #contact a { overflow-wrap:anywhere }
+@media (orientation:portrait) {
+  .journey .guide { --gutter:7vw }
+  .journey .guide :is(.spread,.split) { grid-template-columns:minmax(0,1fr); gap:38px }
+  .journey .guide .spread h3,.journey .guide .sheet h2 { font-size:min(13.2vw,100px) }
+  .journey .guide :is(.spread,#about) { padding-top:49svh; padding-bottom:8svh; min-height:106svh; align-content:end }
+  .journey .guide #about .split { max-width:100% }
+  .journey #about>.label { max-width:100% }
+  .journey #about .event-credits { margin-top:32px }
+  .journey .guide :is(.spread,#about):before { background:linear-gradient(transparent 31svh,#080709ed 47svh,#070708 88%,transparent); mask-image:none }
+  .journey .guide .lab-tracks .bench { grid-column:auto }
+  .journey .guide .spread.duet { padding-top:45svh }
+  .journey .guide .duet h3 { font-size:min(10.5vw,84px) }
+  .journey .duet h3 br { display:none }
+  .journey cylus-flight:not(:has(.active))::before { left:50%; top:28%; width:min(56vw,34svh) }
+  .journey .guide .stage .caption { font-size:11px; letter-spacing:.02em; text-wrap:balance; gap:8px }
+  .journey .guide .headline span { font-size:12px; letter-spacing:.07em }
+  .journey .build-act .headline h2 { font-size:31vw }
+  .journey #field .headline h2 { font-size:15vw }
+  .journey .guide .night h2 { font-size:16.5vw }
+  .journey .guide #tickets { background:linear-gradient(#050608aa,#0a070996); padding-block:112px }
+  .journey #tickets .stub { width:96%; transform:rotate(-2deg) }
+  .journey .pass-stage { margin:38px auto; max-width:510px; width:100% }
+  .journey #schedule li small { font-size:11px }
+  .journey .copyright { font-size:10px; letter-spacing:.04em }
+}
+@media (max-width:850px) and (orientation:landscape) {
+  .journey .guide :is(.spread:not(.duet),#about) { padding-top:85px }
+  .journey .guide .lab-tracks h3 { font-size:7vw }
+  .journey .guide .spread { gap:4vw }
+  .journey .guide .label { font-size:11px; letter-spacing:0; gap:8px }
+  .journey .guide .spread p { font-size:15px }
+  .journey .guide .spread.duet { padding-top:max(64svh,255px); padding-bottom:42px }
+  .journey .guide .spread.duet h3 { font-size:6vw }
+  .journey .caption { bottom:6svh }
+}
+@keyframes progress-line { from { scale:1 0 } to { scale:1 1 } }
+@keyframes thread { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes entry-flight {
+  from { opacity:0; transform:scale(.64) translateY(12%) }
+  44%,64% { opacity:1; transform:none }
+  to { opacity:0; transform:scale(1.33) translateY(-10%) }
+}
+@keyframes approach {
+  from { scale:.92; opacity:.44; translate:0 4% }
+  to { scale:1; opacity:1; translate:0 0 }
+}
+@keyframes dive { from { scale:1; opacity:1 } to { scale:1.55; opacity:0 } }
+@keyframes float-pass {
+  from { transform:rotateY(-35deg) rotateX(15deg) rotateZ(7deg) translateY(6%) }
+  65% { transform:rotateY(6deg) rotateX(0) rotateZ(-4deg) }
+  to { transform:rotateY(0) rotateX(0) rotateZ(-1deg) }
+}
+@keyframes reflection { from { transform:translateX(-75%) } to { transform:translateX(85%) } }
+
+@supports (animation-timeline:view()) and (animation-range:entry 0% exit 10%) {
+  @media (prefers-reduced-motion:no-preference) {
+    .journey .rail { display:block; animation:progress-line linear both; animation-timeline:scroll(root) }
+    .journey .spread>div {
+      animation:approach linear both; animation-timeline:view(); animation-range:entry 0% entry 90%
+    }
+    .journey .pass-stage { view-timeline:--pass }
+    .journey #tickets .stub { animation:float-pass linear both; animation-timeline:--pass; animation-range:entry 0% cover 79% }
+    .journey #tickets .stub:after { animation:reflection linear both; animation-timeline:--pass }
+  }
+  @media (prefers-reduced-motion:no-preference) and (min-height:510px) {
+    .journey .opening { height:143svh; min-height:680px; view-timeline:--opening }
+    .journey #home,.journey .stage { position:sticky; top:0 }
+    .journey #home { scroll-margin-top:max(43svh,680px - 100svh) }
+    .journey #home .poster { transform-origin:0 0; animation:dive linear both; animation-timeline:--opening; animation-range:contain 24% exit 42% }
+    .journey #home .unwind { display:block }
+    .journey .unwind path { stroke-dasharray:1; animation:thread linear both; animation-timeline:--opening; animation-range:contain 8% contain 100% }
+    .journey .chapter { height:156svh; view-timeline:--act }
+    .journey .headline { animation:entry-flight linear both; animation-timeline:--act; animation-range:entry 24% exit 70% }
+  }
+}
+html body .notice.policy { width:min(91%,1040px); margin-inline:auto; background:radial-gradient(ellipse at right top,#471512,transparent 48%),#111214; padding:clamp(28px,5vw,84px); border-top:3px solid #ed271d }
+html body .notice.policy h1 { color:#fff6ea; font-weight:900; font-style:italic; letter-spacing:-.045em; font-size:clamp(32px,5.6vw,88px); line-height:1.03; overflow-wrap:anywhere }
+html body .notice.policy :is(p,li,address) { max-width:78ch }

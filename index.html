@@ -5,17 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101113">
   <meta name="description" content="CYLUS by IEEE Student Branch VJEC, January 23–25, 2027. Explore three days of technical sessions, workshops, a hackathon, the Reels Competition and outdoor activities.">
-  <title>CYLUS 2027 — IEEE SB VJEC</title>
+  <title>CYLUS · 23–25 January 2027 — IEEE SB VJEC</title>
+  <style>html { background:#101113 }</style>
+  <link rel="stylesheet" href="/src/visual/story.css">
+  <meta property="og:title" content="CYLUS · 23–25 January 2027 · IEEE SB VJEC">
+  <meta property="og:description" content="Build. Explore. Celebrate. Three days with IEEE SB VJEC in Kannur, Kerala.">
   <link rel="icon" href="/cylus-landing/assets/mark.svg" type="image/svg+xml">
   <script type="module" src="/src/main.jsx"></script>
+  <script type="module" src="/src/visual/Flight.jsx"></script>
 </head>
 <body>
   <noscript>Enable JavaScript to view CYLUS. For help, email ieeesb@vjec.ac.in.</noscript>
   <div id="root"></div>
   <template id="landing">
   <a class="skip" href="#about">Skip to event guide</a>
-  <main>
+  <main class="journey">
+  <cylus-flight aria-hidden="true"></cylus-flight>
+  <div class="opening" data-shot="home">
   <div class="landing" id="home">
+    <div class="key-light" aria-hidden="true"></div>
     <div class="contour top" aria-hidden="true"></div>
     <div class="contour bottom" aria-hidden="true"></div>
     <div class="slash left" aria-hidden="true"></div>
@@ -77,6 +85,9 @@
         <circle cx="287" cy="203" r="2.5" fill="#003899"/>
       </svg>
 
+      <svg class="art unwind" viewBox="0 0 1600 900" aria-hidden="true">
+        <path pathLength="1" d="M1399 385C1348 589 1090 731 854 658S310 663 186 623Q41 578 -80 643"/>
+      </svg>
     </section>
 
     <footer>
@@ -97,24 +108,26 @@
         <span></span>
       </div>
       <div class="coordinates"><span>01</span><span></span></div>
-      <div class="copyright">© IEEE <em>—</em> SB VJEC</div>
+      <a class="copyright" href="#about">Scroll to explore ↓</a>
       <div class="code"><i class="barcode"></i>CYLUS-VJEC-01</div>
     </footer>
   </div>
+  </div>
   <div class="guide">
+    <div class="rail" aria-hidden="true"></div>
     <div class="indexbar" role="navigation" aria-label="Event guide">
       <a class="presenter" href="#home" aria-label="IEEE SB VJEC — Home"><span class="ieee">IEEE</span><span class="divider" aria-hidden="true">|</span><span class="branch">IEEE SB VJEC</span></a>
       <button type="button" class="hamburger" aria-label="Event guide menu" aria-expanded="false" aria-controls="guide-links"><span></span></button>
       <div id="guide-links"><a href="#home">Home</a><a href="#about">about</a><a href="#events">events</a><a href="#schedule">schedule</a><a href="#speakers">speakers</a><a href="#field">Trek</a><a href="#contact">contact</a></div>
       <a class="passlink" href="#tickets">Ticket info ↗</a>
     </div>
-    <section id="about" class="sheet">
-      <div class="label">01 / About the event</div>
+    <section id="about" class="sheet" data-shot="inside">
+      <div class="label">01 / 23–25 January 2027</div>
       <div class="split">
         <h2>Inside<br>CYLUS<span>.</span></h2>
         <div><p class="lead">Three days of learning together. January 23–25, 2027.</p>
           <p data-info="about"></p>
-          <a href="#events">Explore the eight stations ↓</a>
+          <a href="#events">Build / Explore / Celebrate ↓</a>
         </div>
       </div>
       <aside class="event-credits">
@@ -127,28 +140,99 @@
         </div>
       </aside>
     </section>
-    <section id="events" aria-label="One loop, eight stations">
-      <div class="event-intro">
+    <section id="events" aria-label="Three acts">
+      <div class="chapter build-act" data-shot="build-act">
+        <div class="stage">
+          <div class="headline"><span>Act I &nbsp; / &nbsp; The lab</span><h2>Build<i>.</i></h2></div>
+          <div class="caption">Technical talk / Workshops / Hackathon</div>
+        </div>
+      </div>
+      <div id="speakers" class="spread stage-talk" data-shot="stage-talk">
+        <div>
+          <div class="label">23 Jan / Technical talk</div>
+          <h3>Dr. B. S.<br>Manoj<i>.</i></h3>
+          <p>Chair, IEEE Kerala Section</p>
+          <div class="speaker-links">
+            <a href="#station-talks">Opening session ↗</a>
+            <a href="mailto:?subject=CYLUS%20speaker%20proposal">Propose a talk ↗</a>
+          </div>
+          <details><summary>Guest sessions</summary><p data-info="speakers"></p></details>
+        </div>
+      </div>
+      <div class="spread lab-tracks" data-shot="lab-tracks">
+        <div class="bench">
+          <div>
+          <div class="label">25 Jan / Workshops</div><h3>Pick one<br>track<i>.</i></h3><a href="#station-workshops">Workshop details ↗</a></div>
+        <div class="tracks">
+          <a href="#station-workshops"><svg aria-hidden="true" viewBox="0 0 300 160"><use href="/cylus-landing/assets/workshop-art.svg#cybershield"/></svg><span><strong>CyberShield</strong>Exploring Cybersecurity &amp; Ethical Hacking</span></a>
+          <a href="#station-workshops"><svg aria-hidden="true" viewBox="0 0 300 160"><use href="/cylus-landing/assets/workshop-art.svg#webcraft"/></svg><span><strong>WebCraft</strong>Modern Web Development</span></a>
+          <a href="#station-workshops"><svg aria-hidden="true" viewBox="0 0 300 160"><use href="/cylus-landing/assets/workshop-art.svg#designx"/></svg><span><strong>DesignX</strong>UI/UX Design with Figma</span></a>
+          <a href="#station-workshops"><svg aria-hidden="true" viewBox="0 0 300 160"><use href="/cylus-landing/assets/workshop-art.svg#agentic-ai"/></svg><span><strong>Agentic AI</strong>Building Intelligent AI Agents</span></a>
+        </div>
+        </div>
+      </div>
+        <div class="spread sprint" data-shot="sprint">
+          <div><div class="label">25 Jan / Hackathon</div><h3>One team.<br>One demo<i>.</i></h3><p>₹10,000 prize pool</p><a href="#station-hackathon">Hackathon details ↗</a></div>
+        </div>
+        <div id="field" class="chapter mountain" data-shot="mountain">
+          <div class="stage">
+            <div class="headline"><span>Act II / Explore &nbsp; · &nbsp; 24 Jan</span><h2>Paithalmala<i>.</i></h2></div>
+            <div class="caption">Kannur district &nbsp; / &nbsp; Kerala</div>
+          </div>
+        </div>
+      <div class="spread field-notes" data-shot="field-notes">
+        <div class="notes"><div><div class="label">Field guide / Proposed trek</div><h3>On the trail<i>.</i></h3><a href="#station-paithalmala">Trek details ↗</a></div>
+        <div>
+          <p data-info="field"></p>
+          <p data-info="logistics"></p>
+          <details>
+            <summary>What to pack</summary>
+            <p data-info="pack"></p>
+            <p>Bring a light rain layer, personal medication and a small backpack.</p>
+          </details>
+        </div>
+        </div>
+        <svg id="ridge" viewBox="0 0 1200 300" aria-hidden="true"></svg>
+      </div>
+      <div class="spread play duet" data-shot="play">
+        <div><div class="label">Explore / Open floor</div><h3>Panel<br> discussion<i>.</i></h3><p>Bring your questions for voices from academia and industry. Topic and panellists to be announced.</p><a href="#station-treasure-hunt">Panel details ↗</a></div>
+        <div><div class="label">Explore / Play</div><h3>Interactive<br> games<i>.</i></h3><a href="#station-games">Play the tile game ↗</a></div>
+      </div>
+      <div class="spread reel" data-shot="reel">
+        <div>
+          <div class="label">Reels Competition</div>
+          <h3>₹5,000<i>.</i></h3>
+          <p>Prize pool</p>
+          <details class="reels-entry">
+            <summary>Reels Competition · ₹5,000</summary>
+            <p>Capture CYLUS in a short reel. Submission details and the deadline will be announced separately.</p>
+          </details>
+        </div>
+      </div>
+      <div class="chapter night" data-shot="night">
+        <div class="stage">
+          <div class="headline"><span>Act III / After dark</span><h2>Celebrate<i>.</i></h2></div>
+          <div class="caption">DJ Night &nbsp; / &nbsp; Campfire</div>
+        </div>
+      </div>
+      <div class="spread after duet" data-shot="after">
+        <div><div class="label">24 Jan / Dance floor</div><h3>DJ Night<i>.</i></h3><a href="#station-prom">Music and lights ↗</a></div>
+        <div><div class="label">25 Jan / Fireside</div><h3>Campfire<i>.</i></h3><a href="#station-campfire">Stories and songs ↗</a></div>
+      </div>
+      <div class="event-intro" id="station-guide" data-shot="stations">
         <div class="label">02 / Featured events</div>
         <div class="event-heading">
           <h2>Eight stations<span>.</span></h2>
           <p>One loop. Three acts. Eight ways in.</p>
           <button type="button" id="expand-all" aria-controls="station-list">Expand all <span aria-hidden="true">+</span></button>
         </div>
-        <dl class="prize-pools">
-          <div><dt>Hackathon prize pool</dt><dd>&#8377;10,000</dd></div>
-          <div><dt>Reels Competition prize pool</dt><dd>&#8377;5,000</dd></div>
-        </dl>
-        <details class="reels-entry"><summary>Reels Competition · ₹5,000</summary>
-          <p>Capture CYLUS in a short reel. Submission details and the deadline will be announced separately.</p>
-        </details>
       </div>
       <div class="panels" id="station-list"></div>
     </section>
-    <section id="schedule" class="sheet">
-      <div class="label">03 / Event schedule / January 2027</div>
+    <section id="schedule" class="sheet" data-shot="schedule">
+      <div class="label">January 2027 / Programme</div>
       <div class="split">
-        <div><h2>Programme<span>.</span></h2>
+        <div><h2>Three days<span>.</span></h2>
           <p>Select a date to see the programme. All times are in IST.</p>
           <div class="days" role="group" aria-label="Program day"><button aria-pressed="true" aria-controls="day1">23 Jan</button><button aria-pressed="false" aria-controls="day2">24 Jan</button><button aria-pressed="false" aria-controls="day3">25 Jan</button></div>
         </div>
@@ -159,39 +243,32 @@
         </div>
       </div>
     </section>
-    <section id="speakers" class="sheet split">
-      <div><div class="label">04 / Guest sessions</div><h2>Speakers<span>.</span></h2></div>
-      <div><p class="lead">Technical talks and panel discussions</p><p data-info="speakers"></p>
-      <a href="mailto:?subject=CYLUS%20speaker%20proposal">Propose a talk ↗</a></div>
-    </section>
-    <section id="field" class="sheet">
-      <div class="label">05 / Field guide</div>
-      <h2>Paithalmala<span>.</span></h2>
-      <p data-info="field"></p><p data-info="logistics"></p>
-      <details><summary>What to pack</summary><p data-info="pack"></p></details>
-      <svg id="ridge" viewBox="0 0 1200 300" aria-hidden="true"></svg>
-    </section>
-    <section id="tickets" class="sheet split">
-      <div><div class="label">06 / Registration &amp; pricing</div><h2>Tickets<span>.</span></h2>
+    <section id="tickets" class="sheet split" data-shot="tickets">
+      <div><div class="label">Tickets / 23–25 Jan 2027</div><h2>The loop<br>closes<span>.</span></h2>
       <p data-info="registration"></p>
       <p>To use the IEEE member rate, provide valid IEEE membership details. If you’re not a member, choose the non-member ticket.</p>
-      <p>Contact the organizers to confirm which activities, meals and travel arrangements your ticket includes.</p></div>
-      <div class="stub"><div>CYLUS <small>INR / Per participant</small></div>
-      <dl class="ticket-prices">
-        <div><dt>IEEE member</dt><dd>₹1,699</dd></div>
-        <div><dt>Non-IEEE member</dt><dd>₹1,999</dd></div>
-      </dl>
-      <p>GST and payment gateway charges are extra for both tickets.</p>
-      <dl class="ticket-prices">
-        <div><dt>Accommodation <small>3 nights total</small></dt><dd>₹750</dd></div>
-      </dl>
-      <p>Accommodation is charged separately per participant for the full three-night stay.</p>
-      <!-- The existing availability switch supplies the link and label only when open. -->
-      <a class="registration-link"></a>
-      <p class="registration-status" role="status">Registration hasn’t opened yet</p></div>
+      <p>Main venue to be announced. Contact the organizers to confirm which activities, meals and travel arrangements your ticket includes.</p>
+      <a href="mailto:?subject=CYLUS%20registration">Ask about registration ↗</a></div>
+      <div class="pass-stage">
+        <div class="stub"><div>CYLUS <small>INR / Per participant</small></div>
+          <dl class="ticket-prices">
+            <div><dt>IEEE member</dt><dd>₹1,699</dd></div>
+            <div><dt>Non-IEEE member</dt><dd>₹1,999</dd></div>
+          </dl>
+          <p>GST and payment gateway charges are extra for both tickets.</p>
+          <dl class="ticket-prices">
+            <div><dt>Accommodation</dt><dd>₹750</dd></div>
+          </dl>
+          <p>Accommodation is charged separately per participant for the full three-night stay.</p>
+          <!-- The existing availability switch supplies the link and label only when open. -->
+          <a class="registration-link"></a>
+          <p class="registration-status" role="status">Registration hasn’t opened yet</p>
+        </div>
+      </div>
     </section>
-    <section id="contact" class="sheet"><div class="label">07 / Contact</div>
-      <div class="split"><h2>Get in touch<span>.</span></h2><div><a href="mailto:"> ↗</a><p data-info="address"></p></div></div>
+    <section id="contact" class="sheet" data-shot="contact"><div class="label">Contact / IEEE SB VJEC</div>
+
+      <div class="split"><h2>Get in touch<span>.</span></h2><div><a href="mailto:"> ↗</a><p data-info="address"></p><p>With IEEE IAS SBC VJEC, IEEE PES SBC VJEC and IEEE WIE VJEC.</p></div></div>
       <div class="policy-links" role="navigation" aria-label="Organizer and policies">
         <a href="/about-us">About us</a><a href="/contact-us">Contact</a>
         <a href="/#tickets">Registration &amp; pricing</a>
